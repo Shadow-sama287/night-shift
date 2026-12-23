@@ -37,7 +37,7 @@ Fill in each link as tasks complete before **10:00 PM IST**:
 | `night-shift` Public GitHub Repo | `https://github.com/Shadow-sama287/night-shift` | Published (`main`) |
 | `goal-tracker-2027` Public GitHub Repo | `https://github.com/Shadow-sama287/goal-tracker-2027` | Live |
 | Merged PR #1 (merge commit `5389e08`) | `https://github.com/Shadow-sama287/goal-tracker-2027/pull/1` | **MERGED** (`2026-12-23T13:10:44Z`, merge commit) |
-| SonarQube Cloud — `goal-tracker-2027` (`main` Passed) | `https://sonarcloud.io/summary/new_code?id=Shadow-sama287_goal-tracker-2027` | Verifying post-merge `main` scan |
+| SonarQube Cloud — `goal-tracker-2027` (`main` Passed) | `https://sonarcloud.io/summary/new_code?id=Shadow-sama287_goal-tracker-2027` | **PASSED (`OK`, 0 open issues on `5389e08`)** |
 | SonarQube Cloud — `night-shift` (`main` Passed) | `https://sonarcloud.io/summary/new_code?id=Shadow-sama287_night-shift` | Ready to import into SonarCloud |
 | Submitted 6-hour Run Logs (`runs/submitted/`) | `https://github.com/Shadow-sama287/night-shift/tree/main/runs/submitted` | Published (secret-clean) |
 | Pull-the-Plug Evidence Log | `runs/submitted/pull-the-plug.log` | PASS (4/4 invariants, saved & secret-clean) |
