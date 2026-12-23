@@ -1,0 +1,622 @@
+{
+  "generatedAt": "2026-12-23T11:04:58.408Z",
+  "shiftStatus": "COMPLETED",
+  "windowStart": "2026-12-23T04:10:11.905Z",
+  "windowEnd": "2026-12-23T11:04:58.408Z",
+  "totalElapsedFormatted": "6h 54m 46s",
+  "activeFixingDurationFormatted": "6h 52m 21s",
+  "patrolDurationFormatted": "5h 16m 47s",
+  "patrolTickCount": 11,
+  "snapshotReachable": true,
+  "totalIssuesInSnapshot": 44,
+  "sonarConfirmedFixes": [],
+  "locallyVerifiedFixes": [
+    {
+      "sha": "fa237ea",
+      "timestamp": "2026-12-23T16:32:49+05:30",
+      "subject": "fix(sonar): Resolve tssecurity:S8707 in src/safety.ts",
+      "issueKey": "AaKiYnto-fpHnCRkvlMg",
+      "rule": "tssecurity:S8707",
+      "files": [
+        "src/safety.ts"
+      ]
+    },
+    {
+      "sha": "c0ff678",
+      "timestamp": "2026-12-23T16:31:31+05:30",
+      "subject": "fix(sonar): Resolve tssecurity:S8707 in src/cli.ts",
+      "issueKey": "AaKiYnuQ-fpHnCRkvlMh",
+      "rule": "tssecurity:S8707",
+      "files": [
+        "src/cli.ts"
+      ]
+    },
+    {
+      "sha": "3b0d034",
+      "timestamp": "2026-12-23T16:30:39+05:30",
+      "subject": "fix(sonar): Resolve tssecurity:S8707 in src/cli.ts",
+      "issueKey": "AaKihpy8PaCm4-u9M70l",
+      "rule": "tssecurity:S8707",
+      "files": [
+        "src/safety.ts"
+      ]
+    },
+    {
+      "sha": "1ba1272",
+      "timestamp": "2026-12-23T16:27:40+05:30",
+      "subject": "fix(sonar): Resolve tssecurity:S8707 in src/safety.ts",
+      "issueKey": "AaKiYnto-fpHnCRkvlMg",
+      "rule": "tssecurity:S8707",
+      "files": [
+        "src/safety.ts"
+      ]
+    },
+    {
+      "sha": "ae02c0b",
+      "timestamp": "2026-12-23T16:26:47+05:30",
+      "subject": "fix(sonar): Resolve tssecurity:S8707 in src/cli.ts",
+      "issueKey": "AaKiYnuQ-fpHnCRkvlMh",
+      "rule": "tssecurity:S8707",
+      "files": [
+        "src/safety.ts"
+      ]
+    },
+    {
+      "sha": "db677db",
+      "timestamp": "2026-12-23T16:25:59+05:30",
+      "subject": "fix(sonar): Resolve tssecurity:S8707 in src/cli.ts",
+      "issueKey": "AaKihpy8PaCm4-u9M70l",
+      "rule": "tssecurity:S8707",
+      "files": [
+        "src/cli.ts"
+      ]
+    },
+    {
+      "sha": "9657541",
+      "timestamp": "2026-12-23T16:23:23+05:30",
+      "subject": "fix(sonar): Resolve tssecurity:S8707 in src/cli.ts",
+      "issueKey": "AaKihpy8PaCm4-u9M70l",
+      "rule": "tssecurity:S8707",
+      "files": [
+        "src/cli.ts"
+      ]
+    },
+    {
+      "sha": "674fe6d",
+      "timestamp": "2026-12-23T16:20:14+05:30",
+      "subject": "fix(sonar): Resolve tssecurity:S8707 in src/safety.ts",
+      "issueKey": "AaKiYnto-fpHnCRkvlMg",
+      "rule": "tssecurity:S8707",
+      "files": [
+        "src/safety.ts"
+      ]
+    },
+    {
+      "sha": "237b3e5",
+      "timestamp": "2026-12-23T16:19:02+05:30",
+      "subject": "fix(sonar): Resolve tssecurity:S8707 in src/cli.ts",
+      "issueKey": "AaKiYnuQ-fpHnCRkvlMi",
+      "rule": "tssecurity:S8707",
+      "files": [
+        "src/cli.ts"
+      ]
+    },
+    {
+      "sha": "81acef7",
+      "timestamp": "2026-12-23T16:17:40+05:30",
+      "subject": "fix(sonar): Resolve tssecurity:S8707 in src/cli.ts",
+      "issueKey": "AaKiYnuQ-fpHnCRkvlMh",
+      "rule": "tssecurity:S8707",
+      "files": [
+        "src/cli.ts"
+      ]
+    },
+    {
+      "sha": "1c3f6c3",
+      "timestamp": "2026-12-23T10:23:13+05:30",
+      "subject": "fix(sonar): Resolve tssecurity:S8707 in src/safety.ts",
+      "issueKey": "AaKNKEvGzAHrD9iMloDl",
+      "rule": "tssecurity:S8707",
+      "files": [
+        "src/safety.ts"
+      ]
+    },
+    {
+      "sha": "d632382",
+      "timestamp": "2026-12-23T10:21:58+05:30",
+      "subject": "fix(sonar): Resolve tssecurity:S8707 in src/cli.ts",
+      "issueKey": "AaKM4SxNS6vKHFKCZiSK",
+      "rule": "tssecurity:S8707",
+      "files": [
+        "src/cli.ts"
+      ]
+    },
+    {
+      "sha": "eff3d85",
+      "timestamp": "2026-12-23T10:20:49+05:30",
+      "subject": "fix(sonar): Resolve tssecurity:S8707 in src/cli.ts",
+      "issueKey": "AaKM4SxNS6vKHFKCZiSJ",
+      "rule": "tssecurity:S8707",
+      "files": [
+        "src/cli.ts"
+      ]
+    },
+    {
+      "sha": "dbd7dca",
+      "timestamp": "2026-12-23T10:20:03+05:30",
+      "subject": "fix(sonar): Resolve typescript:S2871 in src/org.ts",
+      "issueKey": "AaKNKEu_zAHrD9iMloDi",
+      "rule": "typescript:S2871",
+      "files": [
+        "src/org.ts"
+      ]
+    },
+    {
+      "sha": "f0eb6b8",
+      "timestamp": "2026-12-23T10:19:14+05:30",
+      "subject": "fix(sonar): Resolve typescript:S2871 in src/insights.ts",
+      "issueKey": "AaKNKEttzAHrD9iMloDh",
+      "rule": "typescript:S2871",
+      "files": [
+        "src/insights.ts"
+      ]
+    },
+    {
+      "sha": "603f0a0",
+      "timestamp": "2026-12-23T10:18:34+05:30",
+      "subject": "fix(sonar): Resolve typescript:S2871 in src/insights.ts",
+      "issueKey": "AaKM4SvvS6vKHFKCZiSC",
+      "rule": "typescript:S2871",
+      "files": [
+        "src/insights.ts"
+      ]
+    },
+    {
+      "sha": "c6d82f9",
+      "timestamp": "2026-12-23T10:17:40+05:30",
+      "subject": "fix(sonar): Resolve typescript:S2871 in src/formatters.ts",
+      "issueKey": "AaKfkQCHGYiqt3Rgn1sZ",
+      "rule": "typescript:S2871",
+      "files": [
+        "src/formatters.ts"
+      ]
+    },
+    {
+      "sha": "05b42c0",
+      "timestamp": "2026-12-23T10:16:57+05:30",
+      "subject": "fix(sonar): Resolve typescript:S2871 in src/analytics.ts",
+      "issueKey": "AaKfkQCQGYiqt3Rgn1se",
+      "rule": "typescript:S2871",
+      "files": [
+        "src/analytics.ts"
+      ]
+    },
+    {
+      "sha": "fd5f70c",
+      "timestamp": "2026-12-23T10:16:18+05:30",
+      "subject": "fix(sonar): Resolve typescript:S2871 in src/analytics.ts",
+      "issueKey": "AaKfkQCQGYiqt3Rgn1sd",
+      "rule": "typescript:S2871",
+      "files": [
+        "src/analytics.ts"
+      ]
+    },
+    {
+      "sha": "c92bf5c",
+      "timestamp": "2026-12-23T10:15:38+05:30",
+      "subject": "fix(sonar): Resolve typescript:S7773 in src/safety.ts",
+      "issueKey": "AaKNKEvGzAHrD9iMloDk",
+      "rule": "typescript:S7773",
+      "files": [
+        "src/safety.ts"
+      ]
+    },
+    {
+      "sha": "567c097",
+      "timestamp": "2026-12-23T10:11:58+05:30",
+      "subject": "fix(sonar): Resolve typescript:S7773 in src/formatters.ts",
+      "issueKey": "AaKfkQCHGYiqt3Rgn1sW",
+      "rule": "typescript:S7773",
+      "files": [
+        "src/formatters.ts"
+      ]
+    },
+    {
+      "sha": "a312da8",
+      "timestamp": "2026-12-23T10:11:10+05:30",
+      "subject": "fix(sonar): Resolve typescript:S7773 in src/formatters.ts",
+      "issueKey": "AaKfkQCHGYiqt3Rgn1sV",
+      "rule": "typescript:S7773",
+      "files": [
+        "src/formatters.ts"
+      ]
+    },
+    {
+      "sha": "f9f4a79",
+      "timestamp": "2026-12-23T10:09:11+05:30",
+      "subject": "fix(sonar): Resolve typescript:S7773 in src/formatters.ts",
+      "issueKey": "AaKfkQCHGYiqt3Rgn1sT",
+      "rule": "typescript:S7773",
+      "files": [
+        "src/formatters.ts"
+      ]
+    },
+    {
+      "sha": "7a67358",
+      "timestamp": "2026-12-23T10:08:34+05:30",
+      "subject": "fix(sonar): Resolve typescript:S7773 in src/dashboard.ts",
+      "issueKey": "AaKM4SxKS6vKHFKCZiSF",
+      "rule": "typescript:S7773",
+      "files": [
+        "src/dashboard.ts"
+      ]
+    },
+    {
+      "sha": "f4e8fa3",
+      "timestamp": "2026-12-23T10:06:48+05:30",
+      "subject": "fix(sonar): Resolve typescript:S7773 in src/dashboard.ts",
+      "issueKey": "AaKfkQAtGYiqt3Rgn1sS",
+      "rule": "typescript:S7773",
+      "files": [
+        "src/dashboard.ts"
+      ]
+    },
+    {
+      "sha": "b09d708",
+      "timestamp": "2026-12-23T10:06:10+05:30",
+      "subject": "fix(sonar): Resolve typescript:S7773 in src/cli.ts",
+      "issueKey": "AaKM4SxNS6vKHFKCZiSI",
+      "rule": "typescript:S7773",
+      "files": [
+        "src/cli.ts"
+      ]
+    },
+    {
+      "sha": "43268e6",
+      "timestamp": "2026-12-23T10:03:21+05:30",
+      "subject": "fix(sonar): Resolve typescript:S7773 in src/analytics.ts",
+      "issueKey": "AaKfkQCQGYiqt3Rgn1sg",
+      "rule": "typescript:S7773",
+      "files": [
+        "src/cli.ts",
+        "src/dashboard.ts",
+        "src/formatters.ts",
+        "src/safety.ts"
+      ]
+    },
+    {
+      "sha": "cc1de8c",
+      "timestamp": "2026-12-23T09:53:28+05:30",
+      "subject": "fix(sonar): Resolve typescript:S7773 in src/analytics.ts",
+      "issueKey": "AaKfkQCQGYiqt3Rgn1sb",
+      "rule": "typescript:S7773",
+      "files": [
+        "src/analytics.ts"
+      ]
+    },
+    {
+      "sha": "dc682ef",
+      "timestamp": "2026-12-23T09:52:42+05:30",
+      "subject": "fix(sonar): Resolve typescript:S7773 in src/analytics.ts",
+      "issueKey": "AaKfkQCQGYiqt3Rgn1sa",
+      "rule": "typescript:S7773",
+      "files": [
+        "src/analytics.ts"
+      ]
+    },
+    {
+      "sha": "26b0255",
+      "timestamp": "2026-12-23T09:52:03+05:30",
+      "subject": "fix(sonar): Resolve Web:InputWithoutLabelCheck in public/index.html",
+      "issueKey": "AaKNKEvRzAHrD9iMloDn",
+      "rule": "Web:InputWithoutLabelCheck",
+      "files": [
+        "public/index.html"
+      ]
+    },
+    {
+      "sha": "65574cc",
+      "timestamp": "2026-12-23T09:50:49+05:30",
+      "subject": "fix(sonar): Resolve Web:InputWithoutLabelCheck in public/index.html",
+      "issueKey": "AaKfkQCXGYiqt3Rgn1su",
+      "rule": "Web:InputWithoutLabelCheck",
+      "files": [
+        "public/index.html"
+      ]
+    },
+    {
+      "sha": "9baba3c",
+      "timestamp": "2026-12-23T09:50:07+05:30",
+      "subject": "fix(sonar): Resolve Web:InputWithoutLabelCheck in public/index.html",
+      "issueKey": "AaKfkQCXGYiqt3Rgn1st",
+      "rule": "Web:InputWithoutLabelCheck",
+      "files": [
+        "public/index.html"
+      ]
+    },
+    {
+      "sha": "355d637",
+      "timestamp": "2026-12-23T09:49:20+05:30",
+      "subject": "fix(sonar): Resolve Web:InputWithoutLabelCheck in public/index.html",
+      "issueKey": "AaKfkQCXGYiqt3Rgn1ss",
+      "rule": "Web:InputWithoutLabelCheck",
+      "files": [
+        "public/index.html"
+      ]
+    },
+    {
+      "sha": "fc5cb3a",
+      "timestamp": "2026-12-23T09:47:22+05:30",
+      "subject": "fix(sonar): Resolve Web:InputWithoutLabelCheck in public/index.html",
+      "issueKey": "AaKfkQCXGYiqt3Rgn1sq",
+      "rule": "Web:InputWithoutLabelCheck",
+      "files": [
+        "public/index.html"
+      ]
+    },
+    {
+      "sha": "0506204",
+      "timestamp": "2026-12-23T09:46:14+05:30",
+      "subject": "fix(sonar): Resolve Web:InputWithoutLabelCheck in public/index.html",
+      "issueKey": "AaKfkQCXGYiqt3Rgn1so",
+      "rule": "Web:InputWithoutLabelCheck",
+      "files": [
+        "public/index.html"
+      ]
+    },
+    {
+      "sha": "5bf6a35",
+      "timestamp": "2026-12-23T09:45:32+05:30",
+      "subject": "fix(sonar): Resolve Web:InputWithoutLabelCheck in public/index.html",
+      "issueKey": "AaKfkQCXGYiqt3Rgn1sn",
+      "rule": "Web:InputWithoutLabelCheck",
+      "files": [
+        "public/index.html"
+      ]
+    },
+    {
+      "sha": "bff14f7",
+      "timestamp": "2026-12-23T09:44:52+05:30",
+      "subject": "fix(sonar): Resolve Web:InputWithoutLabelCheck in public/index.html",
+      "issueKey": "AaKfkQCXGYiqt3Rgn1sm",
+      "rule": "Web:InputWithoutLabelCheck",
+      "files": [
+        "public/index.html"
+      ]
+    },
+    {
+      "sha": "165bf86",
+      "timestamp": "2026-12-23T09:44:06+05:30",
+      "subject": "fix(sonar): Resolve Web:InputWithoutLabelCheck in public/index.html",
+      "issueKey": "AaKfkQCXGYiqt3Rgn1sl",
+      "rule": "Web:InputWithoutLabelCheck",
+      "files": [
+        "public/index.html"
+      ]
+    },
+    {
+      "sha": "02c9d4a",
+      "timestamp": "2026-12-23T09:43:03+05:30",
+      "subject": "fix(sonar): Resolve Web:InputWithoutLabelCheck in public/index.html",
+      "issueKey": "AaKfkQCXGYiqt3Rgn1sk",
+      "rule": "Web:InputWithoutLabelCheck",
+      "files": [
+        "public/index.html"
+      ]
+    },
+    {
+      "sha": "f560a1b",
+      "timestamp": "2026-12-23T09:42:25+05:30",
+      "subject": "fix(sonar): Resolve Web:InputWithoutLabelCheck in public/index.html",
+      "issueKey": "AaKfkQCXGYiqt3Rgn1sj",
+      "rule": "Web:InputWithoutLabelCheck",
+      "files": [
+        "public/index.html"
+      ]
+    },
+    {
+      "sha": "a9cf641",
+      "timestamp": "2026-12-23T09:41:47+05:30",
+      "subject": "fix(sonar): Resolve Web:InputWithoutLabelCheck in public/index.html",
+      "issueKey": "AaKfkQCXGYiqt3Rgn1si",
+      "rule": "Web:InputWithoutLabelCheck",
+      "files": [
+        "public/index.html"
+      ]
+    },
+    {
+      "sha": "7d89a51",
+      "timestamp": "2026-12-23T09:41:03+05:30",
+      "subject": "fix(sonar): Resolve Web:InputWithoutLabelCheck in public/index.html",
+      "issueKey": "AaKfkQCXGYiqt3Rgn1sh",
+      "rule": "Web:InputWithoutLabelCheck",
+      "files": [
+        "public/index.html"
+      ]
+    }
+  ],
+  "fixedKeys": [
+    "AaKiYnto-fpHnCRkvlMg",
+    "AaKiYnuQ-fpHnCRkvlMh",
+    "AaKihpy8PaCm4-u9M70l",
+    "AaKiYnto-fpHnCRkvlMg",
+    "AaKiYnuQ-fpHnCRkvlMh",
+    "AaKihpy8PaCm4-u9M70l",
+    "AaKihpy8PaCm4-u9M70l",
+    "AaKiYnto-fpHnCRkvlMg",
+    "AaKiYnuQ-fpHnCRkvlMi",
+    "AaKiYnuQ-fpHnCRkvlMh",
+    "AaKNKEvGzAHrD9iMloDl",
+    "AaKM4SxNS6vKHFKCZiSK",
+    "AaKM4SxNS6vKHFKCZiSJ",
+    "AaKNKEu_zAHrD9iMloDi",
+    "AaKNKEttzAHrD9iMloDh",
+    "AaKM4SvvS6vKHFKCZiSC",
+    "AaKfkQCHGYiqt3Rgn1sZ",
+    "AaKfkQCQGYiqt3Rgn1se",
+    "AaKfkQCQGYiqt3Rgn1sd",
+    "AaKNKEvGzAHrD9iMloDk",
+    "AaKfkQCHGYiqt3Rgn1sW",
+    "AaKfkQCHGYiqt3Rgn1sV",
+    "AaKfkQCHGYiqt3Rgn1sT",
+    "AaKM4SxKS6vKHFKCZiSF",
+    "AaKfkQAtGYiqt3Rgn1sS",
+    "AaKM4SxNS6vKHFKCZiSI",
+    "AaKfkQCQGYiqt3Rgn1sg",
+    "AaKfkQCQGYiqt3Rgn1sb",
+    "AaKfkQCQGYiqt3Rgn1sa",
+    "AaKNKEvRzAHrD9iMloDn",
+    "AaKfkQCXGYiqt3Rgn1su",
+    "AaKfkQCXGYiqt3Rgn1st",
+    "AaKfkQCXGYiqt3Rgn1ss",
+    "AaKfkQCXGYiqt3Rgn1sq",
+    "AaKfkQCXGYiqt3Rgn1so",
+    "AaKfkQCXGYiqt3Rgn1sn",
+    "AaKfkQCXGYiqt3Rgn1sm",
+    "AaKfkQCXGYiqt3Rgn1sl",
+    "AaKfkQCXGYiqt3Rgn1sk",
+    "AaKfkQCXGYiqt3Rgn1sj",
+    "AaKfkQCXGYiqt3Rgn1si",
+    "AaKfkQCXGYiqt3Rgn1sh"
+  ],
+  "gaveUpSkipped": [],
+  "untouchedCount": 8,
+  "sensitiveHumanReviewFixes": [
+    {
+      "issueKey": "AaKiYnto-fpHnCRkvlMg",
+      "rule": "tssecurity:S8707",
+      "file": "src/safety.ts",
+      "sha": "fa237ea"
+    },
+    {
+      "issueKey": "AaKiYnuQ-fpHnCRkvlMh",
+      "rule": "tssecurity:S8707",
+      "file": "src/cli.ts",
+      "sha": "c0ff678"
+    },
+    {
+      "issueKey": "AaKihpy8PaCm4-u9M70l",
+      "rule": "tssecurity:S8707",
+      "file": "src/safety.ts",
+      "sha": "3b0d034"
+    },
+    {
+      "issueKey": "AaKiYnto-fpHnCRkvlMg",
+      "rule": "tssecurity:S8707",
+      "file": "src/safety.ts",
+      "sha": "1ba1272"
+    },
+    {
+      "issueKey": "AaKiYnuQ-fpHnCRkvlMh",
+      "rule": "tssecurity:S8707",
+      "file": "src/safety.ts",
+      "sha": "ae02c0b"
+    },
+    {
+      "issueKey": "AaKihpy8PaCm4-u9M70l",
+      "rule": "tssecurity:S8707",
+      "file": "src/cli.ts",
+      "sha": "db677db"
+    },
+    {
+      "issueKey": "AaKihpy8PaCm4-u9M70l",
+      "rule": "tssecurity:S8707",
+      "file": "src/cli.ts",
+      "sha": "9657541"
+    },
+    {
+      "issueKey": "AaKiYnto-fpHnCRkvlMg",
+      "rule": "tssecurity:S8707",
+      "file": "src/safety.ts",
+      "sha": "674fe6d"
+    },
+    {
+      "issueKey": "AaKiYnuQ-fpHnCRkvlMi",
+      "rule": "tssecurity:S8707",
+      "file": "src/cli.ts",
+      "sha": "237b3e5"
+    },
+    {
+      "issueKey": "AaKiYnuQ-fpHnCRkvlMh",
+      "rule": "tssecurity:S8707",
+      "file": "src/cli.ts",
+      "sha": "81acef7"
+    },
+    {
+      "issueKey": "AaKM4SxNS6vKHFKCZiSK",
+      "rule": "tssecurity:S8707",
+      "file": "src/cli.ts",
+      "sha": "d632382"
+    },
+    {
+      "issueKey": "AaKM4SxNS6vKHFKCZiSJ",
+      "rule": "tssecurity:S8707",
+      "file": "src/cli.ts",
+      "sha": "eff3d85"
+    },
+    {
+      "issueKey": "AaKM4SxNS6vKHFKCZiSI",
+      "rule": "typescript:S7773",
+      "file": "src/cli.ts",
+      "sha": "b09d708"
+    },
+    {
+      "issueKey": "AaKfkQCQGYiqt3Rgn1sg",
+      "rule": "typescript:S7773",
+      "file": "src/cli.ts",
+      "sha": "43268e6"
+    }
+  ],
+  "crashesDetected": [],
+  "restartsDetected": 0,
+  "filesFixedMoreThanOnce": [
+    {
+      "file": "public/index.html",
+      "count": 13
+    },
+    {
+      "file": "src/cli.ts",
+      "count": 9
+    },
+    {
+      "file": "src/safety.ts",
+      "count": 8
+    },
+    {
+      "file": "src/formatters.ts",
+      "count": 5
+    },
+    {
+      "file": "src/analytics.ts",
+      "count": 4
+    },
+    {
+      "file": "src/dashboard.ts",
+      "count": 3
+    },
+    {
+      "file": "src/insights.ts",
+      "count": 2
+    }
+  ],
+  "prOutcome": {
+    "timestamp": "2026-12-23T10:10:51.592Z",
+    "status": "created",
+    "url": "https://github.com/Shadow-sama287/goal-tracker-2027/pull/1"
+  },
+  "latestPatrolAudit": {
+    "tickNumber": 11,
+    "timestamp": "2026-12-23T09:54:31.415Z",
+    "epochId": "patrol-20261223T095423Z",
+    "durableRunId": "durable_run_919e40be-2990-4ed3-a8a4-7e232175724e",
+    "sonarReachable": true,
+    "newSonarIssuesCount": 0,
+    "upstreamDriftDetail": "origin/main (c607b0b) has no upstream drift",
+    "verificationPassed": true,
+    "verificationDetail": "tsc + CLI smoke + dashboard smoke + doctor PASS",
+    "outdatedPackages": [],
+    "auditVulnerabilitiesTotal": 0,
+    "docsDriftItems": [],
+    "trailerAuditIssues": []
+  }
+}

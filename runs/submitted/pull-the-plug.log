@@ -1,0 +1,68 @@
+﻿=== NIGHT SHIFT PULL-THE-PLUG EVIDENCE ===
+RecordedAt: 2026-12-23T17:07:05.4483071+05:30
+Command: npm run test:crash (isolated scratch fixture; no push, no PR, target repo untouched)
+
+--- TEST HARNESS OUTPUT ---
+
+> night-shift@1.0.0 test:crash
+> tsx src/test-crash.ts
+
+[test:crash] 1. Setting up isolated git remote + fixture repo...
+[test:crash] 2. Launching workflow run #1 (will SIGKILL mid-step during CRASH-ISSUE-2)...
+[test:crash]    -> Process reached mid-step on CRASH-ISSUE-2; sending SIGKILL!
+[test:crash] 3. Restarting workflow (run #2) to verify crash recovery & resume...
+
+=== PULL-THE-PLUG CRASH TEST: ALL 4 INVARIANTS PASSED ===
+  [PASS] 1. Dirty tree from killed mid-step was cleaned (git reset --hard HEAD && git clean -fd)
+  [PASS] 2. Mid-attempt SIGKILL crash detected and logged in attempts.jsonl
+  [PASS] 3. Already-committed CRASH-ISSUE-1 was NOT repeated (executor calls: first:CRASH-ISSUE-1 -> first:CRASH-ISSUE-2 -> second:CRASH-ISSUE-2)
+  [PASS] 4. Remaining steps (CRASH-ISSUE-2, Cookbook 41 patrol tick, Morning Report) completed cleanly
+  Saved crash-test artifacts for report verification -> D:\KaranH\hackathons\26_nightshift\night-shift\runs\crash-test-artifacts
+
+--- CAPTURED WORKFLOW LOG (runs/crash-test-artifacts/night-shift.log) ---
+[2026-12-23T11:36:39.472Z] [EVENT] [workflow] Night Shift workflow starting {"resuming":false,"dryRun":true,"tickMinutes":0.01,"shiftHours":0.01,"cloneDir":"C:\\Users\\Karan\\AppData\\Local\\Temp\\night-shift-pull-plug-zxwvBz\\fixture-fixer"}
+[2026-12-23T11:36:40.050Z] [INFO] [git] Checked out working branch 'night-shift'
+[2026-12-23T11:36:40.116Z] [INFO] [omega] Step 'start' finished (succeeded)
+[2026-12-23T11:36:40.143Z] [INFO] [omega] Saved atomic checkpoint (phase=after_superstep, next=snapshot)
+[2026-12-23T11:36:40.161Z] [INFO] [snapshot] Loaded provided snapshot (2 issue(s))
+[2026-12-23T11:36:40.163Z] [INFO] [omega] Step 'snapshot' finished (succeeded)
+[2026-12-23T11:36:40.172Z] [INFO] [omega] Saved atomic checkpoint (phase=after_superstep, next=inspect)
+[2026-12-23T11:36:40.410Z] [INFO] [inspector] Triaged 2 snapshot issue(s): 2 queued, 0 already committed, 0 two-strike skipped {"mode":"deterministic-fallback","humanReviewCount":0}
+[2026-12-23T11:36:40.411Z] [INFO] [omega] Step 'inspect' finished (succeeded)
+[2026-12-23T11:36:40.416Z] [INFO] [omega] Saved atomic checkpoint (phase=after_superstep, next=fix)
+[2026-12-23T11:36:40.936Z] [EVENT] [fixer] Starting fix attempt for CRASH-ISSUE-1 (typescript:S7773) in src/math.ts {"category":"mechanical","humanReview":false}
+[2026-12-23T11:36:42.759Z] [EVENT] [fixer] Committed verified fix for CRASH-ISSUE-1 as eda2a37 {"rule":"typescript:S7773","file":"src/math.ts","humanReview":false}
+[2026-12-23T11:36:42.762Z] [EVENT] [fixer] Starting fix attempt for CRASH-ISSUE-2 (typescript:S2871) in src/sort.ts {"category":"mechanical","humanReview":false}
+[2026-12-23T11:36:57.345Z] [EVENT] [workflow] Night Shift workflow starting {"resuming":true,"dryRun":true,"tickMinutes":0.01,"shiftHours":0.01,"cloneDir":"C:\\Users\\Karan\\AppData\\Local\\Temp\\night-shift-pull-plug-zxwvBz\\fixture-fixer"}
+[2026-12-23T11:36:57.886Z] [EVENT] [workflow] Resuming Omega workflow from checkpoint 'workflow_checkpoint_14a96238-e463-4ea0-afb5-27764733dcad' {"nextNodes":"fix"}
+[2026-12-23T11:36:58.209Z] [WARN] [fixer] Detected dirty working tree on startup; ran git reset --hard HEAD && git clean -fd
+[2026-12-23T11:36:58.217Z] [WARN] [fixer] Reconciled mid-attempt crash for CRASH-ISSUE-2 (typescript:S2871) {"file":"src/sort.ts","startedAt":"2026-12-23T11:36:42.761Z"}
+[2026-12-23T11:36:58.446Z] [INFO] [fixer] Skipping CRASH-ISSUE-1: already committed on night-shift branch
+[2026-12-23T11:36:58.450Z] [EVENT] [fixer] Starting fix attempt for CRASH-ISSUE-2 (typescript:S2871) in src/sort.ts {"category":"mechanical","humanReview":false}
+[2026-12-23T11:37:00.386Z] [EVENT] [fixer] Committed verified fix for CRASH-ISSUE-2 as e163be1 {"rule":"typescript:S2871","file":"src/sort.ts","humanReview":false}
+[2026-12-23T11:37:00.388Z] [INFO] [omega] Step 'fix' finished (succeeded)
+[2026-12-23T11:37:00.394Z] [INFO] [omega] Saved atomic checkpoint (phase=after_superstep, next=patrol)
+[2026-12-23T11:37:00.607Z] [EVENT] [patrol] Executing Cookbook 41 patrol tick #1 (patrol-20261223T113700Z) {"durableRunId":"durable_run_b83a8463-9783-4992-ba39-e1c71083930e"}
+[2026-12-23T11:37:04.408Z] [INFO] [patrol] Patrol tick #1 complete {"verificationPassed":true,"upstreamDrift":"origin/main (b2b9416) has no upstream drift","outdatedCount":0,"auditVulns":0,"docsDriftCount":0,"trailerIssues":0}
+[2026-12-23T11:37:04.419Z] [INFO] [omega] Step 'patrol' finished (succeeded)
+[2026-12-23T11:37:04.423Z] [INFO] [omega] Saved atomic checkpoint (phase=after_superstep, next=report)
+[2026-12-23T11:37:04.425Z] [EVENT] [workflow] Entering handover report generation
+[2026-12-23T11:37:04.596Z] [INFO] [reporter] Wrote Morning Report to C:\Users\Karan\AppData\Local\Temp\night-shift-pull-plug-zxwvBz\runs\morning-report.md {"usedFallback":true,"shiftStatus":"COMPLETED","audioProvider":"skipped","htmlViewerPath":"C:\\Users\\Karan\\AppData\\Local\\Temp\\night-shift-pull-plug-zxwvBz\\runs\\morning-report.html"}
+[2026-12-23T11:37:04.597Z] [INFO] [omega] Step 'report' finished (succeeded)
+[2026-12-23T11:37:04.602Z] [INFO] [omega] Saved atomic checkpoint (phase=after_superstep, next=pr)
+[2026-12-23T11:37:04.605Z] [INFO] [pr] DRY_RUN_MODE enabled; skipping git push and draft PR creation
+[2026-12-23T11:37:04.608Z] [INFO] [omega] Step 'pr' finished (succeeded)
+[2026-12-23T11:37:04.613Z] [INFO] [omega] Saved atomic checkpoint (phase=after_superstep, next=done)
+[2026-12-23T11:37:04.616Z] [INFO] [omega] Step 'done' finished (succeeded)
+[2026-12-23T11:37:04.621Z] [INFO] [omega] Saved atomic checkpoint (phase=after_superstep, next=none)
+[2026-12-23T11:37:04.627Z] [INFO] [omega] Saved atomic checkpoint (phase=finished, next=none)
+[2026-12-23T11:37:04.628Z] [EVENT] [workflow] Night Shift workflow completed with status 'succeeded'
+
+--- CAPTURED ATTEMPTS LEDGER (runs/crash-test-artifacts/attempts.jsonl) ---
+{"timestamp":"2026-12-23T11:36:40.936Z","issueKey":"CRASH-ISSUE-1","rule":"typescript:S7773","file":"src/math.ts","status":"started"}
+{"timestamp":"2026-12-23T11:36:42.759Z","issueKey":"CRASH-ISSUE-1","rule":"typescript:S7773","file":"src/math.ts","status":"finished","commitSha":"eda2a37"}
+{"timestamp":"2026-12-23T11:36:42.761Z","issueKey":"CRASH-ISSUE-2","rule":"typescript:S2871","file":"src/sort.ts","status":"started"}
+{"timestamp":"2026-12-23T11:36:58.213Z","issueKey":"CRASH-ISSUE-2","rule":"typescript:S2871","file":"src/sort.ts","status":"failed","reason":"crashed_mid_attempt (orphaned started at 2026-12-23T11:36:42.761Z)"}
+{"timestamp":"2026-12-23T11:36:58.449Z","issueKey":"CRASH-ISSUE-2","rule":"typescript:S2871","file":"src/sort.ts","status":"started"}
+{"timestamp":"2026-12-23T11:37:00.385Z","issueKey":"CRASH-ISSUE-2","rule":"typescript:S2871","file":"src/sort.ts","status":"finished","commitSha":"e163be1"}
+

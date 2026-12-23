@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.scratch/
+runs/*
+!runs/submitted/
+!runs/submitted/**
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+dist/

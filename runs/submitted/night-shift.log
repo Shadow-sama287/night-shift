@@ -1,0 +1,286 @@
+[2026-12-23T04:10:11.905Z] [EVENT] [workflow] Night Shift workflow starting {"resuming":false,"dryRun":false,"tickMinutes":30,"shiftHours":6,"cloneDir":"D:\\KaranH\\hackathons\\26_nightshift\\goal-tracker-2027-fixer"}
+[2026-12-23T04:10:13.089Z] [INFO] [omega] Step 'start' finished (succeeded)
+[2026-12-23T04:10:13.451Z] [INFO] [omega] Saved atomic checkpoint (phase=after_superstep, next=snapshot)
+[2026-12-23T04:10:16.476Z] [INFO] [sonar] Fetched 44 open SonarQube issue(s) on main {"qualityGate":"ERROR"}
+[2026-12-23T04:10:16.600Z] [INFO] [omega] Step 'snapshot' finished (succeeded)
+[2026-12-23T04:10:16.655Z] [INFO] [omega] Saved atomic checkpoint (phase=after_superstep, next=inspect)
+[2026-12-23T04:10:27.744Z] [INFO] [inspector] Triaged 44 snapshot issue(s): 44 queued, 0 already committed, 0 two-strike skipped {"mode":"omega-gemini","humanReviewCount":3}
+[2026-12-23T04:10:27.747Z] [INFO] [omega] Step 'inspect' finished (succeeded)
+[2026-12-23T04:10:27.805Z] [INFO] [omega] Saved atomic checkpoint (phase=after_superstep, next=fix)
+[2026-12-23T04:10:28.215Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCXGYiqt3Rgn1sh (Web:InputWithoutLabelCheck) in public/index.html {"category":"accessibility","humanReview":false}
+[2026-12-23T04:10:28.218Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCXGYiqt3Rgn1sh (Web:InputWithoutLabelCheck) {"file":"public/index.html","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:11:03.997Z] [EVENT] [fixer] Committed verified fix for AaKfkQCXGYiqt3Rgn1sh as 7d89a51 {"rule":"Web:InputWithoutLabelCheck","file":"public/index.html","humanReview":false}
+[2026-12-23T04:11:14.008Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCXGYiqt3Rgn1si (Web:InputWithoutLabelCheck) in public/index.html {"category":"accessibility","humanReview":false}
+[2026-12-23T04:11:14.012Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCXGYiqt3Rgn1si (Web:InputWithoutLabelCheck) {"file":"public/index.html","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:11:47.304Z] [EVENT] [fixer] Committed verified fix for AaKfkQCXGYiqt3Rgn1si as a9cf641 {"rule":"Web:InputWithoutLabelCheck","file":"public/index.html","humanReview":false}
+[2026-12-23T04:11:57.310Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCXGYiqt3Rgn1sj (Web:InputWithoutLabelCheck) in public/index.html {"category":"accessibility","humanReview":false}
+[2026-12-23T04:11:57.314Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCXGYiqt3Rgn1sj (Web:InputWithoutLabelCheck) {"file":"public/index.html","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:12:25.776Z] [EVENT] [fixer] Committed verified fix for AaKfkQCXGYiqt3Rgn1sj as f560a1b {"rule":"Web:InputWithoutLabelCheck","file":"public/index.html","humanReview":false}
+[2026-12-23T04:12:35.785Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCXGYiqt3Rgn1sk (Web:InputWithoutLabelCheck) in public/index.html {"category":"accessibility","humanReview":false}
+[2026-12-23T04:12:35.788Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCXGYiqt3Rgn1sk (Web:InputWithoutLabelCheck) {"file":"public/index.html","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:13:03.668Z] [EVENT] [fixer] Committed verified fix for AaKfkQCXGYiqt3Rgn1sk as 02c9d4a {"rule":"Web:InputWithoutLabelCheck","file":"public/index.html","humanReview":false}
+[2026-12-23T04:13:13.678Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCXGYiqt3Rgn1sl (Web:InputWithoutLabelCheck) in public/index.html {"category":"accessibility","humanReview":false}
+[2026-12-23T04:13:13.683Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCXGYiqt3Rgn1sl (Web:InputWithoutLabelCheck) {"file":"public/index.html","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:14:06.296Z] [EVENT] [fixer] Committed verified fix for AaKfkQCXGYiqt3Rgn1sl as 165bf86 {"rule":"Web:InputWithoutLabelCheck","file":"public/index.html","humanReview":false}
+[2026-12-23T04:14:16.308Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCXGYiqt3Rgn1sm (Web:InputWithoutLabelCheck) in public/index.html {"category":"accessibility","humanReview":false}
+[2026-12-23T04:14:16.311Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCXGYiqt3Rgn1sm (Web:InputWithoutLabelCheck) {"file":"public/index.html","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:14:52.778Z] [EVENT] [fixer] Committed verified fix for AaKfkQCXGYiqt3Rgn1sm as bff14f7 {"rule":"Web:InputWithoutLabelCheck","file":"public/index.html","humanReview":false}
+[2026-12-23T04:15:02.794Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCXGYiqt3Rgn1sn (Web:InputWithoutLabelCheck) in public/index.html {"category":"accessibility","humanReview":false}
+[2026-12-23T04:15:02.797Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCXGYiqt3Rgn1sn (Web:InputWithoutLabelCheck) {"file":"public/index.html","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:15:32.991Z] [EVENT] [fixer] Committed verified fix for AaKfkQCXGYiqt3Rgn1sn as 5bf6a35 {"rule":"Web:InputWithoutLabelCheck","file":"public/index.html","humanReview":false}
+[2026-12-23T04:15:43.005Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCXGYiqt3Rgn1so (Web:InputWithoutLabelCheck) in public/index.html {"category":"accessibility","humanReview":false}
+[2026-12-23T04:15:43.008Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCXGYiqt3Rgn1so (Web:InputWithoutLabelCheck) {"file":"public/index.html","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:16:14.966Z] [EVENT] [fixer] Committed verified fix for AaKfkQCXGYiqt3Rgn1so as 0506204 {"rule":"Web:InputWithoutLabelCheck","file":"public/index.html","humanReview":false}
+[2026-12-23T04:16:24.976Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCXGYiqt3Rgn1sp (Web:InputWithoutLabelCheck) in public/index.html {"category":"accessibility","humanReview":false}
+[2026-12-23T04:16:24.979Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCXGYiqt3Rgn1sp (Web:InputWithoutLabelCheck) {"file":"public/index.html","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:16:55.114Z] [WARN] [fixer] Fixer produced no changes for AaKfkQCXGYiqt3Rgn1sp
+[2026-12-23T04:16:55.120Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCXGYiqt3Rgn1sq (Web:InputWithoutLabelCheck) in public/index.html {"category":"accessibility","humanReview":false}
+[2026-12-23T04:16:55.123Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCXGYiqt3Rgn1sq (Web:InputWithoutLabelCheck) {"file":"public/index.html","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:17:22.371Z] [EVENT] [fixer] Committed verified fix for AaKfkQCXGYiqt3Rgn1sq as fc5cb3a {"rule":"Web:InputWithoutLabelCheck","file":"public/index.html","humanReview":false}
+[2026-12-23T04:17:32.384Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCXGYiqt3Rgn1sr (Web:InputWithoutLabelCheck) in public/index.html {"category":"accessibility","humanReview":false}
+[2026-12-23T04:17:32.387Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCXGYiqt3Rgn1sr (Web:InputWithoutLabelCheck) {"file":"public/index.html","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:18:15.153Z] [WARN] [fixer] Fix attempt failed for AaKfkQCXGYiqt3Rgn1sr; tree reset clean {"reason":"Tirion exited 1 (gemini-3.5-flash-lite): tirion: session sess_a63e8db90d36d0d5\ntool: read_slice, public/index.html\ntool: read_slice, public/index.html\ntool: grep, <input\ntool: read_slice, public/index.html\ntool: read_slice, public/index.html\npermission: shell, allowed once without asking\ntool: shell, npm test\npermission: shell, npm test, allowed once without asking\ntool: shell, npm test, denied: the shell approval context changed again b"}
+[2026-12-23T04:18:15.158Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCXGYiqt3Rgn1ss (Web:InputWithoutLabelCheck) in public/index.html {"category":"accessibility","humanReview":false}
+[2026-12-23T04:18:15.159Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCXGYiqt3Rgn1ss (Web:InputWithoutLabelCheck) {"file":"public/index.html","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:19:20.711Z] [EVENT] [fixer] Committed verified fix for AaKfkQCXGYiqt3Rgn1ss as 355d637 {"rule":"Web:InputWithoutLabelCheck","file":"public/index.html","humanReview":false}
+[2026-12-23T04:19:30.726Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCXGYiqt3Rgn1st (Web:InputWithoutLabelCheck) in public/index.html {"category":"accessibility","humanReview":false}
+[2026-12-23T04:19:30.730Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCXGYiqt3Rgn1st (Web:InputWithoutLabelCheck) {"file":"public/index.html","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:20:08.160Z] [EVENT] [fixer] Committed verified fix for AaKfkQCXGYiqt3Rgn1st as 9baba3c {"rule":"Web:InputWithoutLabelCheck","file":"public/index.html","humanReview":false}
+[2026-12-23T04:20:18.184Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCXGYiqt3Rgn1su (Web:InputWithoutLabelCheck) in public/index.html {"category":"accessibility","humanReview":false}
+[2026-12-23T04:20:18.187Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCXGYiqt3Rgn1su (Web:InputWithoutLabelCheck) {"file":"public/index.html","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:20:49.866Z] [EVENT] [fixer] Committed verified fix for AaKfkQCXGYiqt3Rgn1su as 65574cc {"rule":"Web:InputWithoutLabelCheck","file":"public/index.html","humanReview":false}
+[2026-12-23T04:20:59.876Z] [EVENT] [fixer] Starting fix attempt for AaKM4SxPS6vKHFKCZiSO (Web:InputWithoutLabelCheck) in public/index.html {"category":"accessibility","humanReview":false}
+[2026-12-23T04:20:59.880Z] [INFO] [tirion] Invoking Tirion headless for AaKM4SxPS6vKHFKCZiSO (Web:InputWithoutLabelCheck) {"file":"public/index.html","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:21:29.620Z] [WARN] [fixer] Fixer produced no changes for AaKM4SxPS6vKHFKCZiSO
+[2026-12-23T04:21:29.624Z] [EVENT] [fixer] Starting fix attempt for AaKNKEvRzAHrD9iMloDn (Web:InputWithoutLabelCheck) in public/index.html {"category":"accessibility","humanReview":false}
+[2026-12-23T04:21:29.626Z] [INFO] [tirion] Invoking Tirion headless for AaKNKEvRzAHrD9iMloDn (Web:InputWithoutLabelCheck) {"file":"public/index.html","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:22:03.443Z] [EVENT] [fixer] Committed verified fix for AaKNKEvRzAHrD9iMloDn as 26b0255 {"rule":"Web:InputWithoutLabelCheck","file":"public/index.html","humanReview":false}
+[2026-12-23T04:22:13.448Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCQGYiqt3Rgn1sa (typescript:S7773) in src/analytics.ts {"category":"mechanical","humanReview":false}
+[2026-12-23T04:22:13.451Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCQGYiqt3Rgn1sa (typescript:S7773) {"file":"src/analytics.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:22:43.158Z] [EVENT] [fixer] Committed verified fix for AaKfkQCQGYiqt3Rgn1sa as dc682ef {"rule":"typescript:S7773","file":"src/analytics.ts","humanReview":false}
+[2026-12-23T04:22:53.170Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCQGYiqt3Rgn1sb (typescript:S7773) in src/analytics.ts {"category":"mechanical","humanReview":false}
+[2026-12-23T04:22:53.173Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCQGYiqt3Rgn1sb (typescript:S7773) {"file":"src/analytics.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:23:28.536Z] [EVENT] [fixer] Committed verified fix for AaKfkQCQGYiqt3Rgn1sb as cc1de8c {"rule":"typescript:S7773","file":"src/analytics.ts","humanReview":false}
+[2026-12-23T04:23:38.543Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCQGYiqt3Rgn1sc (typescript:S7773) in src/analytics.ts {"category":"mechanical","humanReview":false}
+[2026-12-23T04:23:38.546Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCQGYiqt3Rgn1sc (typescript:S7773) {"file":"src/analytics.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:24:20.471Z] [WARN] [fixer] Fix attempt failed for AaKfkQCQGYiqt3Rgn1sc; tree reset clean {"reason":"Tirion exited 1 (gemini-3.5-flash-lite): tirion: session sess_232592ea7484d01b\ntool: read_slice, src/analytics.ts\ntool: grep, isFinite\ntool: grep, isFinite\ntool: read_slice, src/cli.ts\ntool: read_slice, src/formatters.ts\ntool: read_slice, src/formatters.ts\ntool: read_slice, src/formatters.ts\ntool: apply_patch, src/formatters.ts\npermission: shell, allowed once without asking\ntool: shell, npm test\npermission: shell, npm test, allowed once "}
+[2026-12-23T04:24:20.475Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCQGYiqt3Rgn1sf (typescript:S7773) in src/analytics.ts {"category":"mechanical","humanReview":false}
+[2026-12-23T04:24:20.476Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCQGYiqt3Rgn1sf (typescript:S7773) {"file":"src/analytics.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:25:24.116Z] [WARN] [tirion] Rate limit/transient error on gemini-3.5-flash-lite; rotating model and backing off 12s {"nextModel":"gemini-3.8-flash"}
+[2026-12-23T04:25:36.132Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCQGYiqt3Rgn1sf (typescript:S7773) {"file":"src/analytics.ts","model":"gemini-3.8-flash","permissionMode":"allow-and-record","attempt":2}
+[2026-12-23T04:28:40.628Z] [WARN] [tirion] Rate limit/transient error on gemini-3.8-flash; rotating model and backing off 12s {"nextModel":"gemini-3.5-flash"}
+[2026-12-23T04:28:52.634Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCQGYiqt3Rgn1sf (typescript:S7773) {"file":"src/analytics.ts","model":"gemini-3.5-flash","permissionMode":"allow-and-record","attempt":3}
+[2026-12-23T04:29:56.862Z] [WARN] [tirion] Rate limit/transient error on gemini-3.5-flash; rotating model and backing off 12s {"nextModel":"gemini-4-hydrogen"}
+[2026-12-23T04:30:08.877Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCQGYiqt3Rgn1sf (typescript:S7773) {"file":"src/analytics.ts","model":"gemini-4-hydrogen","permissionMode":"allow-and-record","attempt":4}
+[2026-12-23T04:30:13.951Z] [WARN] [tirion] Rate limit/transient error on gemini-4-hydrogen; rotating model and backing off 65s {"nextModel":"gemini-3.5-flash-lite"}
+[2026-12-23T04:31:18.952Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCQGYiqt3Rgn1sf (typescript:S7773) {"file":"src/analytics.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":5}
+[2026-12-23T04:31:58.565Z] [WARN] [fixer] Fix attempt failed for AaKfkQCQGYiqt3Rgn1sf; tree reset clean {"reason":"Tirion exited 1 (gemini-3.5-flash-lite): tirion: session sess_305b6e4eec6f30a3\ntool: read_slice, src/analytics.ts\ntool: grep, isFinite\ntool: read_slice, src/analytics.ts\ntool: grep, \\bisFinite\\b\ntool: apply_patch, src/analytics.ts\ntool: shell, npm test\ntool: shell, npm test, failed: the apply_patch call before it in this response (call 1) failed, so this command was skipped: it would have checked the files that edit left unchanged; run i"}
+[2026-12-23T04:31:58.568Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCQGYiqt3Rgn1sg (typescript:S7773) in src/analytics.ts {"category":"mechanical","humanReview":false}
+[2026-12-23T04:31:58.570Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCQGYiqt3Rgn1sg (typescript:S7773) {"file":"src/analytics.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:33:22.012Z] [EVENT] [fixer] Committed verified fix for AaKfkQCQGYiqt3Rgn1sg as 43268e6 {"rule":"typescript:S7773","file":"src/analytics.ts","humanReview":false}
+[2026-12-23T04:33:32.026Z] [EVENT] [fixer] Starting fix attempt for AaKM4SxNS6vKHFKCZiSG (typescript:S7773) in src/cli.ts {"category":"mechanical","humanReview":false}
+[2026-12-23T04:33:32.029Z] [INFO] [tirion] Invoking Tirion headless for AaKM4SxNS6vKHFKCZiSG (typescript:S7773) {"file":"src/cli.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:34:33.987Z] [WARN] [fixer] Fix attempt failed for AaKM4SxNS6vKHFKCZiSG; tree reset clean {"reason":"Tirion exited 1 (gemini-3.5-flash-lite): tirion: session sess_8de4100762771781\ntool: read_slice, src/cli.ts\ntool: grep, isNaN\ntool: grep, \\bisNaN\\(\npermission: shell, allowed once without asking\ntool: shell, npm test\npermission: shell, npm test, allowed once without asking\ntool: shell, npm test, denied: the shell approval context changed again before process creation; the command was not started\ntool: grep, isNaN\\(\ntool: apply_patch, src"}
+[2026-12-23T04:34:33.989Z] [EVENT] [fixer] Starting fix attempt for AaKM4SxNS6vKHFKCZiSH (typescript:S7773) in src/cli.ts {"category":"mechanical","humanReview":false}
+[2026-12-23T04:34:33.991Z] [INFO] [tirion] Invoking Tirion headless for AaKM4SxNS6vKHFKCZiSH (typescript:S7773) {"file":"src/cli.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:35:03.781Z] [WARN] [fixer] Fix attempt failed for AaKM4SxNS6vKHFKCZiSH; tree reset clean {"reason":"Tirion exited 1 (gemini-3.5-flash-lite): tirion: session sess_7dc2827ed4ec5d6a\ntool: read_slice, src/cli.ts\ntool: grep, isNaN\ntool: grep, isNaN\ntool: grep, isNaN\\s*\\(\ntool: grep, [^a-zA-Z0-9_$]isNaN\\s*\\(\npermission: shell, allowed once without asking\ntool: shell, npm test\npermission: shell, npm test, allowed once without asking\ntool: shell, npm test, denied: the shell approval context changed again before process creation; the command wa"}
+[2026-12-23T04:35:03.786Z] [EVENT] [fixer] Starting fix attempt for AaKM4SxNS6vKHFKCZiSI (typescript:S7773) in src/cli.ts {"category":"mechanical","humanReview":false}
+[2026-12-23T04:35:03.787Z] [INFO] [tirion] Invoking Tirion headless for AaKM4SxNS6vKHFKCZiSI (typescript:S7773) {"file":"src/cli.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:36:10.902Z] [EVENT] [fixer] Committed verified fix for AaKM4SxNS6vKHFKCZiSI as b09d708 {"rule":"typescript:S7773","file":"src/cli.ts","humanReview":false}
+[2026-12-23T04:36:20.921Z] [EVENT] [fixer] Starting fix attempt for AaKfkQAtGYiqt3Rgn1sS (typescript:S7773) in src/dashboard.ts {"category":"mechanical","humanReview":false}
+[2026-12-23T04:36:20.924Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQAtGYiqt3Rgn1sS (typescript:S7773) {"file":"src/dashboard.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:36:48.376Z] [EVENT] [fixer] Committed verified fix for AaKfkQAtGYiqt3Rgn1sS as f4e8fa3 {"rule":"typescript:S7773","file":"src/dashboard.ts","humanReview":false}
+[2026-12-23T04:36:58.392Z] [EVENT] [fixer] Starting fix attempt for AaKM4SxKS6vKHFKCZiSE (typescript:S7773) in src/dashboard.ts {"category":"mechanical","humanReview":false}
+[2026-12-23T04:36:58.398Z] [INFO] [tirion] Invoking Tirion headless for AaKM4SxKS6vKHFKCZiSE (typescript:S7773) {"file":"src/dashboard.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:38:08.343Z] [WARN] [fixer] Fixer produced no changes for AaKM4SxKS6vKHFKCZiSE
+[2026-12-23T04:38:08.349Z] [EVENT] [fixer] Starting fix attempt for AaKM4SxKS6vKHFKCZiSF (typescript:S7773) in src/dashboard.ts {"category":"mechanical","humanReview":false}
+[2026-12-23T04:38:08.351Z] [INFO] [tirion] Invoking Tirion headless for AaKM4SxKS6vKHFKCZiSF (typescript:S7773) {"file":"src/dashboard.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:38:35.154Z] [EVENT] [fixer] Committed verified fix for AaKM4SxKS6vKHFKCZiSF as 7a67358 {"rule":"typescript:S7773","file":"src/dashboard.ts","humanReview":false}
+[2026-12-23T04:38:45.161Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCHGYiqt3Rgn1sT (typescript:S7773) in src/formatters.ts {"category":"mechanical","humanReview":false}
+[2026-12-23T04:38:45.164Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCHGYiqt3Rgn1sT (typescript:S7773) {"file":"src/formatters.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:39:12.013Z] [EVENT] [fixer] Committed verified fix for AaKfkQCHGYiqt3Rgn1sT as f9f4a79 {"rule":"typescript:S7773","file":"src/formatters.ts","humanReview":false}
+[2026-12-23T04:39:22.020Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCHGYiqt3Rgn1sU (typescript:S7773) in src/formatters.ts {"category":"mechanical","humanReview":false}
+[2026-12-23T04:39:22.023Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCHGYiqt3Rgn1sU (typescript:S7773) {"file":"src/formatters.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:39:57.587Z] [WARN] [fixer] Fix attempt failed for AaKfkQCHGYiqt3Rgn1sU; tree reset clean {"reason":"Tirion exited 1 (gemini-3.5-flash-lite): tirion: session sess_ee3f1dc2f954b2cb\ntool: read_slice, src/formatters.ts\ntool: grep, isNaN\ntool: grep, isNaN\ntool: grep, isNaN\\(\ntool: read_slice, src/formatters.ts\npermission: shell, allowed once without asking\ntool: shell, npm test\npermission: shell, npm test, allowed once without asking\ntool: shell, npm test, denied: the shell approval context changed again before process creation; the command"}
+[2026-12-23T04:39:57.590Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCHGYiqt3Rgn1sV (typescript:S7773) in src/formatters.ts {"category":"mechanical","humanReview":false}
+[2026-12-23T04:39:57.591Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCHGYiqt3Rgn1sV (typescript:S7773) {"file":"src/formatters.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:41:11.153Z] [EVENT] [fixer] Committed verified fix for AaKfkQCHGYiqt3Rgn1sV as a312da8 {"rule":"typescript:S7773","file":"src/formatters.ts","humanReview":false}
+[2026-12-23T04:41:21.168Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCHGYiqt3Rgn1sW (typescript:S7773) in src/formatters.ts {"category":"mechanical","humanReview":false}
+[2026-12-23T04:41:21.171Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCHGYiqt3Rgn1sW (typescript:S7773) {"file":"src/formatters.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:41:58.881Z] [EVENT] [fixer] Committed verified fix for AaKfkQCHGYiqt3Rgn1sW as 567c097 {"rule":"typescript:S7773","file":"src/formatters.ts","humanReview":false}
+[2026-12-23T04:42:08.886Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCHGYiqt3Rgn1sX (typescript:S7773) in src/formatters.ts {"category":"mechanical","humanReview":false}
+[2026-12-23T04:42:08.889Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCHGYiqt3Rgn1sX (typescript:S7773) {"file":"src/formatters.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:43:32.916Z] [WARN] [fixer] Fixer produced no changes for AaKfkQCHGYiqt3Rgn1sX
+[2026-12-23T04:43:32.922Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCHGYiqt3Rgn1sY (typescript:S7773) in src/formatters.ts {"category":"mechanical","humanReview":false}
+[2026-12-23T04:43:32.924Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCHGYiqt3Rgn1sY (typescript:S7773) {"file":"src/formatters.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:43:56.400Z] [WARN] [fixer] Fixer produced no changes for AaKfkQCHGYiqt3Rgn1sY
+[2026-12-23T04:43:56.404Z] [EVENT] [fixer] Starting fix attempt for AaKNKEvGzAHrD9iMloDj (typescript:S7773) in src/safety.ts {"category":"mechanical","humanReview":false}
+[2026-12-23T04:43:56.407Z] [INFO] [tirion] Invoking Tirion headless for AaKNKEvGzAHrD9iMloDj (typescript:S7773) {"file":"src/safety.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:45:08.322Z] [WARN] [fixer] Fixer produced no changes for AaKNKEvGzAHrD9iMloDj
+[2026-12-23T04:45:08.326Z] [EVENT] [fixer] Starting fix attempt for AaKNKEvGzAHrD9iMloDk (typescript:S7773) in src/safety.ts {"category":"mechanical","humanReview":false}
+[2026-12-23T04:45:08.328Z] [INFO] [tirion] Invoking Tirion headless for AaKNKEvGzAHrD9iMloDk (typescript:S7773) {"file":"src/safety.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:45:38.783Z] [EVENT] [fixer] Committed verified fix for AaKNKEvGzAHrD9iMloDk as c92bf5c {"rule":"typescript:S7773","file":"src/safety.ts","humanReview":false}
+[2026-12-23T04:45:48.797Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCQGYiqt3Rgn1sd (typescript:S2871) in src/analytics.ts {"category":"reliability","humanReview":false}
+[2026-12-23T04:45:48.800Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCQGYiqt3Rgn1sd (typescript:S2871) {"file":"src/analytics.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:46:18.956Z] [EVENT] [fixer] Committed verified fix for AaKfkQCQGYiqt3Rgn1sd as fd5f70c {"rule":"typescript:S2871","file":"src/analytics.ts","humanReview":false}
+[2026-12-23T04:46:28.978Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCQGYiqt3Rgn1se (typescript:S2871) in src/analytics.ts {"category":"reliability","humanReview":false}
+[2026-12-23T04:46:28.983Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCQGYiqt3Rgn1se (typescript:S2871) {"file":"src/analytics.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:46:57.394Z] [EVENT] [fixer] Committed verified fix for AaKfkQCQGYiqt3Rgn1se as 05b42c0 {"rule":"typescript:S2871","file":"src/analytics.ts","humanReview":false}
+[2026-12-23T04:47:07.422Z] [EVENT] [fixer] Starting fix attempt for AaKfkQCHGYiqt3Rgn1sZ (typescript:S2871) in src/formatters.ts {"category":"reliability","humanReview":false}
+[2026-12-23T04:47:07.425Z] [INFO] [tirion] Invoking Tirion headless for AaKfkQCHGYiqt3Rgn1sZ (typescript:S2871) {"file":"src/formatters.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:47:40.374Z] [EVENT] [fixer] Committed verified fix for AaKfkQCHGYiqt3Rgn1sZ as c6d82f9 {"rule":"typescript:S2871","file":"src/formatters.ts","humanReview":false}
+[2026-12-23T04:47:50.379Z] [EVENT] [fixer] Starting fix attempt for AaKM4SvvS6vKHFKCZiSC (typescript:S2871) in src/insights.ts {"category":"reliability","humanReview":false}
+[2026-12-23T04:47:50.386Z] [INFO] [tirion] Invoking Tirion headless for AaKM4SvvS6vKHFKCZiSC (typescript:S2871) {"file":"src/insights.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:48:34.458Z] [EVENT] [fixer] Committed verified fix for AaKM4SvvS6vKHFKCZiSC as 603f0a0 {"rule":"typescript:S2871","file":"src/insights.ts","humanReview":false}
+[2026-12-23T04:48:44.467Z] [EVENT] [fixer] Starting fix attempt for AaKNKEttzAHrD9iMloDh (typescript:S2871) in src/insights.ts {"category":"reliability","humanReview":false}
+[2026-12-23T04:48:44.471Z] [INFO] [tirion] Invoking Tirion headless for AaKNKEttzAHrD9iMloDh (typescript:S2871) {"file":"src/insights.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:49:14.881Z] [EVENT] [fixer] Committed verified fix for AaKNKEttzAHrD9iMloDh as f0eb6b8 {"rule":"typescript:S2871","file":"src/insights.ts","humanReview":false}
+[2026-12-23T04:49:24.897Z] [EVENT] [fixer] Starting fix attempt for AaKNKEu_zAHrD9iMloDi (typescript:S2871) in src/org.ts {"category":"reliability","humanReview":false}
+[2026-12-23T04:49:24.900Z] [INFO] [tirion] Invoking Tirion headless for AaKNKEu_zAHrD9iMloDi (typescript:S2871) {"file":"src/org.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:50:03.262Z] [EVENT] [fixer] Committed verified fix for AaKNKEu_zAHrD9iMloDi as dbd7dca {"rule":"typescript:S2871","file":"src/org.ts","humanReview":false}
+[2026-12-23T04:50:13.273Z] [EVENT] [fixer] Starting fix attempt for AaKM4SxNS6vKHFKCZiSJ (tssecurity:S8707) in src/cli.ts {"category":"security_review","humanReview":true}
+[2026-12-23T04:50:13.276Z] [INFO] [tirion] Invoking Tirion headless for AaKM4SxNS6vKHFKCZiSJ (tssecurity:S8707) {"file":"src/cli.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:50:49.944Z] [EVENT] [fixer] Committed verified fix for AaKM4SxNS6vKHFKCZiSJ as eff3d85 {"rule":"tssecurity:S8707","file":"src/cli.ts","humanReview":true}
+[2026-12-23T04:50:59.952Z] [EVENT] [fixer] Starting fix attempt for AaKM4SxNS6vKHFKCZiSK (tssecurity:S8707) in src/cli.ts {"category":"security_review","humanReview":true}
+[2026-12-23T04:50:59.955Z] [INFO] [tirion] Invoking Tirion headless for AaKM4SxNS6vKHFKCZiSK (tssecurity:S8707) {"file":"src/cli.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:51:59.143Z] [EVENT] [fixer] Committed verified fix for AaKM4SxNS6vKHFKCZiSK as d632382 {"rule":"tssecurity:S8707","file":"src/cli.ts","humanReview":true}
+[2026-12-23T04:52:09.161Z] [EVENT] [fixer] Starting fix attempt for AaKNKEvGzAHrD9iMloDl (tssecurity:S8707) in src/safety.ts {"category":"security_review","humanReview":true}
+[2026-12-23T04:52:09.164Z] [INFO] [tirion] Invoking Tirion headless for AaKNKEvGzAHrD9iMloDl (tssecurity:S8707) {"file":"src/safety.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T04:53:13.536Z] [EVENT] [fixer] Committed verified fix for AaKNKEvGzAHrD9iMloDl as 1c3f6c3 {"rule":"tssecurity:S8707","file":"src/safety.ts","humanReview":true}
+[2026-12-23T04:53:23.541Z] [INFO] [omega] Step 'fix' finished (succeeded)
+[2026-12-23T04:53:23.656Z] [INFO] [omega] Saved atomic checkpoint (phase=after_superstep, next=patrol)
+[2026-12-23T04:53:24.292Z] [EVENT] [patrol] Executing Cookbook 41 patrol tick #1 (patrol-20261223T045324Z) {"durableRunId":"durable_run_ffa96fd9-a196-41d6-aa00-ad97b0b19b17"}
+[2026-12-23T04:53:25.156Z] [INFO] [sonar] Fetched 44 open SonarQube issue(s) on main {"qualityGate":"ERROR"}
+[2026-12-23T04:53:30.564Z] [INFO] [patrol] Patrol tick #1 complete {"verificationPassed":true,"upstreamDrift":"origin/main (c607b0b) has no upstream drift","outdatedCount":0,"auditVulns":0,"docsDriftCount":0,"trailerIssues":0}
+[2026-12-23T04:53:30.616Z] [INFO] [patrol] Sleeping 1800s until next Cookbook 41 patrol tick
+[2026-12-23T05:23:31.103Z] [EVENT] [patrol] Executing Cookbook 41 patrol tick #2 (patrol-20261223T052324Z) {"durableRunId":"durable_run_d1285ac8-0442-446f-baa8-b3d990628cec"}
+[2026-12-23T05:23:31.749Z] [INFO] [sonar] Fetched 44 open SonarQube issue(s) on main {"qualityGate":"ERROR"}
+[2026-12-23T05:23:36.120Z] [INFO] [patrol] Patrol tick #2 complete {"verificationPassed":true,"upstreamDrift":"origin/main (c607b0b) has no upstream drift","outdatedCount":0,"auditVulns":0,"docsDriftCount":0,"trailerIssues":0}
+[2026-12-23T05:23:36.160Z] [INFO] [patrol] Sleeping 1800s until next Cookbook 41 patrol tick
+[2026-12-23T05:53:36.612Z] [EVENT] [patrol] Executing Cookbook 41 patrol tick #3 (patrol-20261223T055331Z) {"durableRunId":"durable_run_c40249e8-e6fe-4f6d-bab9-99fc85564e3b"}
+[2026-12-23T05:53:37.186Z] [INFO] [sonar] Fetched 44 open SonarQube issue(s) on main {"qualityGate":"ERROR"}
+[2026-12-23T05:53:41.827Z] [INFO] [patrol] Patrol tick #3 complete {"verificationPassed":true,"upstreamDrift":"origin/main (c607b0b) has no upstream drift","outdatedCount":0,"auditVulns":0,"docsDriftCount":0,"trailerIssues":0}
+[2026-12-23T05:53:41.867Z] [INFO] [patrol] Sleeping 1800s until next Cookbook 41 patrol tick
+[2026-12-23T06:23:42.363Z] [EVENT] [patrol] Executing Cookbook 41 patrol tick #4 (patrol-20261223T062336Z) {"durableRunId":"durable_run_c4404c8b-6150-4786-a529-2ec722794611"}
+[2026-12-23T06:23:42.976Z] [INFO] [sonar] Fetched 44 open SonarQube issue(s) on main {"qualityGate":"ERROR"}
+[2026-12-23T06:23:47.202Z] [INFO] [patrol] Patrol tick #4 complete {"verificationPassed":true,"upstreamDrift":"origin/main (c607b0b) has no upstream drift","outdatedCount":0,"auditVulns":0,"docsDriftCount":0,"trailerIssues":0}
+[2026-12-23T06:23:47.253Z] [INFO] [patrol] Sleeping 1800s until next Cookbook 41 patrol tick
+[2026-12-23T06:53:47.646Z] [EVENT] [patrol] Executing Cookbook 41 patrol tick #5 (patrol-20261223T065342Z) {"durableRunId":"durable_run_30717215-9ee9-4e79-b58a-9ea55a61270e"}
+[2026-12-23T06:53:48.239Z] [INFO] [sonar] Fetched 44 open SonarQube issue(s) on main {"qualityGate":"ERROR"}
+[2026-12-23T06:53:57.751Z] [INFO] [patrol] Patrol tick #5 complete {"verificationPassed":true,"upstreamDrift":"origin/main (c607b0b) has no upstream drift","outdatedCount":0,"auditVulns":0,"docsDriftCount":0,"trailerIssues":0}
+[2026-12-23T06:53:57.791Z] [INFO] [patrol] Sleeping 1800s until next Cookbook 41 patrol tick
+[2026-12-23T07:23:58.284Z] [EVENT] [patrol] Executing Cookbook 41 patrol tick #6 (patrol-20261223T072347Z) {"durableRunId":"durable_run_5927e774-aea0-4b76-89ec-fa0e9add2cf4"}
+[2026-12-23T07:23:59.200Z] [INFO] [sonar] Fetched 44 open SonarQube issue(s) on main {"qualityGate":"ERROR"}
+[2026-12-23T07:24:03.600Z] [INFO] [patrol] Patrol tick #6 complete {"verificationPassed":true,"upstreamDrift":"origin/main (c607b0b) has no upstream drift","outdatedCount":0,"auditVulns":0,"docsDriftCount":0,"trailerIssues":0}
+[2026-12-23T07:24:03.640Z] [INFO] [patrol] Sleeping 1800s until next Cookbook 41 patrol tick
+[2026-12-23T07:54:04.138Z] [EVENT] [patrol] Executing Cookbook 41 patrol tick #7 (patrol-20261223T075358Z) {"durableRunId":"durable_run_dddc1a74-1399-432f-a26e-bc7675c1bede"}
+[2026-12-23T07:54:04.760Z] [INFO] [sonar] Fetched 44 open SonarQube issue(s) on main {"qualityGate":"ERROR"}
+[2026-12-23T07:54:09.253Z] [INFO] [patrol] Patrol tick #7 complete {"verificationPassed":true,"upstreamDrift":"origin/main (c607b0b) has no upstream drift","outdatedCount":0,"auditVulns":0,"docsDriftCount":0,"trailerIssues":0}
+[2026-12-23T07:54:09.294Z] [INFO] [patrol] Sleeping 1800s until next Cookbook 41 patrol tick
+[2026-12-23T08:24:09.804Z] [EVENT] [patrol] Executing Cookbook 41 patrol tick #8 (patrol-20261223T082404Z) {"durableRunId":"durable_run_e4b9c1a4-25e5-4e0b-b29e-228100828de1"}
+[2026-12-23T08:24:10.525Z] [INFO] [sonar] Fetched 44 open SonarQube issue(s) on main {"qualityGate":"ERROR"}
+[2026-12-23T08:24:15.164Z] [INFO] [patrol] Patrol tick #8 complete {"verificationPassed":true,"upstreamDrift":"origin/main (c607b0b) has no upstream drift","outdatedCount":0,"auditVulns":0,"docsDriftCount":0,"trailerIssues":0}
+[2026-12-23T08:24:15.204Z] [INFO] [patrol] Sleeping 1800s until next Cookbook 41 patrol tick
+[2026-12-23T08:54:15.723Z] [EVENT] [patrol] Executing Cookbook 41 patrol tick #9 (patrol-20261223T085409Z) {"durableRunId":"durable_run_b4288183-5e70-4d12-85ab-f6b7d487c3bd"}
+[2026-12-23T08:54:16.469Z] [INFO] [sonar] Fetched 44 open SonarQube issue(s) on main {"qualityGate":"ERROR"}
+[2026-12-23T08:54:22.520Z] [INFO] [patrol] Patrol tick #9 complete {"verificationPassed":true,"upstreamDrift":"origin/main (c607b0b) has no upstream drift","outdatedCount":0,"auditVulns":0,"docsDriftCount":0,"trailerIssues":0}
+[2026-12-23T08:54:22.571Z] [INFO] [patrol] Sleeping 1800s until next Cookbook 41 patrol tick
+[2026-12-23T09:24:23.085Z] [EVENT] [patrol] Executing Cookbook 41 patrol tick #10 (patrol-20261223T092415Z) {"durableRunId":"durable_run_fde303c7-d834-4168-87b4-e2d4af750b1e"}
+[2026-12-23T09:24:24.375Z] [INFO] [sonar] Fetched 44 open SonarQube issue(s) on main {"qualityGate":"ERROR"}
+[2026-12-23T09:24:30.861Z] [INFO] [patrol] Patrol tick #10 complete {"verificationPassed":true,"upstreamDrift":"origin/main (c607b0b) has no upstream drift","outdatedCount":0,"auditVulns":0,"docsDriftCount":0,"trailerIssues":0}
+[2026-12-23T09:24:30.902Z] [INFO] [patrol] Sleeping 1800s until next Cookbook 41 patrol tick
+[2026-12-23T09:54:31.416Z] [EVENT] [patrol] Executing Cookbook 41 patrol tick #11 (patrol-20261223T095423Z) {"durableRunId":"durable_run_919e40be-2990-4ed3-a8a4-7e232175724e"}
+[2026-12-23T09:54:32.074Z] [INFO] [sonar] Fetched 44 open SonarQube issue(s) on main {"qualityGate":"ERROR"}
+[2026-12-23T09:54:38.075Z] [INFO] [patrol] Patrol tick #11 complete {"verificationPassed":true,"upstreamDrift":"origin/main (c607b0b) has no upstream drift","outdatedCount":0,"auditVulns":0,"docsDriftCount":0,"trailerIssues":0}
+[2026-12-23T09:54:38.115Z] [INFO] [patrol] Sleeping 934s until next Cookbook 41 patrol tick
+[2026-12-23T10:10:11.916Z] [INFO] [patrol] Shift window elapsed; ending Cookbook 41 patrol loop
+[2026-12-23T10:10:12.384Z] [INFO] [omega] Step 'patrol' finished (succeeded)
+[2026-12-23T10:10:12.432Z] [INFO] [omega] Saved atomic checkpoint (phase=after_superstep, next=report)
+[2026-12-23T10:10:12.437Z] [EVENT] [workflow] Entering handover report generation
+[2026-12-23T10:10:15.455Z] [INFO] [reporter] Sysadmin commentary passed strict zero-digit placeholder verification on attempt 1
+[2026-12-23T10:10:15.532Z] [INFO] [audio] Synthesizing grumpy sysadmin audio briefing via Gemini TTS (Charon voice)
+[2026-12-23T10:10:51.479Z] [EVENT] [audio] Saved Gemini TTS handover audio to D:\KaranH\hackathons\26_nightshift\night-shift\runs\morning-report.wav {"durationSec":56.1}
+[2026-12-23T10:10:51.538Z] [INFO] [reporter] Wrote Morning Report to D:\KaranH\hackathons\26_nightshift\night-shift\runs\morning-report.md {"usedFallback":false,"shiftStatus":"COMPLETED","audioProvider":"gemini-tts","htmlViewerPath":"D:\\KaranH\\hackathons\\26_nightshift\\night-shift\\runs\\morning-report.html"}
+[2026-12-23T10:10:51.539Z] [INFO] [omega] Step 'report' finished (succeeded)
+[2026-12-23T10:10:51.587Z] [INFO] [omega] Saved atomic checkpoint (phase=after_superstep, next=pr)
+[2026-12-23T10:10:59.477Z] [EVENT] [pr] Opened draft PR: https://github.com/Shadow-sama287/goal-tracker-2027/pull/1
+[2026-12-23T10:11:05.540Z] [INFO] [reporter] Sysadmin commentary passed strict zero-digit placeholder verification on attempt 1
+[2026-12-23T10:11:05.602Z] [INFO] [audio] Synthesizing grumpy sysadmin audio briefing via Gemini TTS (Charon voice)
+[2026-12-23T10:11:42.701Z] [EVENT] [audio] Saved Gemini TTS handover audio to D:\KaranH\hackathons\26_nightshift\night-shift\runs\morning-report.wav {"durationSec":55.2}
+[2026-12-23T10:11:43.144Z] [INFO] [reporter] Wrote Morning Report to D:\KaranH\hackathons\26_nightshift\night-shift\runs\morning-report.md {"usedFallback":false,"shiftStatus":"COMPLETED","audioProvider":"gemini-tts","htmlViewerPath":"D:\\KaranH\\hackathons\\26_nightshift\\night-shift\\runs\\morning-report.html"}
+[2026-12-23T10:11:43.147Z] [INFO] [omega] Step 'pr' finished (succeeded)
+[2026-12-23T10:11:43.212Z] [INFO] [omega] Saved atomic checkpoint (phase=after_superstep, next=done)
+[2026-12-23T10:11:43.216Z] [INFO] [omega] Step 'done' finished (succeeded)
+[2026-12-23T10:11:43.285Z] [INFO] [omega] Saved atomic checkpoint (phase=after_superstep, next=none)
+[2026-12-23T10:11:43.335Z] [INFO] [omega] Saved atomic checkpoint (phase=finished, next=none)
+[2026-12-23T10:11:43.339Z] [EVENT] [workflow] Night Shift workflow completed with status 'succeeded'
+[2026-12-23T10:11:43.341Z] [INFO] [main] Shift handover complete. Review runs/morning-report.md in the morning.
+[2026-12-23T10:46:35.020Z] [INFO] [sonar] PR #1 Quality Gate: ERROR (3 open PR issue(s))
+[2026-12-23T10:46:35.103Z] [EVENT] [pr-heal] PR #1 Quality Gate is ERROR with 3 open PR issue(s); starting self-healing round 1
+[2026-12-23T10:46:40.160Z] [INFO] [inspector] Triaged 3 snapshot issue(s): 3 queued, 0 already committed, 0 two-strike skipped {"mode":"omega-gemini","humanReviewCount":3}
+[2026-12-23T10:46:40.800Z] [EVENT] [fixer] Starting fix attempt for AaKiYnuQ-fpHnCRkvlMh (tssecurity:S8707) in src/cli.ts {"category":"security_review","humanReview":true}
+[2026-12-23T10:46:40.826Z] [INFO] [tirion] Invoking Tirion headless for AaKiYnuQ-fpHnCRkvlMh (tssecurity:S8707) {"file":"src/cli.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T10:47:41.068Z] [EVENT] [fixer] Committed verified fix for AaKiYnuQ-fpHnCRkvlMh as 81acef7 {"rule":"tssecurity:S8707","file":"src/cli.ts","humanReview":true}
+[2026-12-23T10:47:51.084Z] [EVENT] [fixer] Starting fix attempt for AaKiYnuQ-fpHnCRkvlMi (tssecurity:S8707) in src/cli.ts {"category":"security_review","humanReview":true}
+[2026-12-23T10:47:51.087Z] [INFO] [tirion] Invoking Tirion headless for AaKiYnuQ-fpHnCRkvlMi (tssecurity:S8707) {"file":"src/cli.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T10:49:03.055Z] [EVENT] [fixer] Committed verified fix for AaKiYnuQ-fpHnCRkvlMi as 237b3e5 {"rule":"tssecurity:S8707","file":"src/cli.ts","humanReview":true}
+[2026-12-23T10:49:13.070Z] [EVENT] [fixer] Starting fix attempt for AaKiYnto-fpHnCRkvlMg (tssecurity:S8707) in src/safety.ts {"category":"security_review","humanReview":true}
+[2026-12-23T10:49:13.075Z] [INFO] [tirion] Invoking Tirion headless for AaKiYnto-fpHnCRkvlMg (tssecurity:S8707) {"file":"src/safety.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T10:50:14.747Z] [EVENT] [fixer] Committed verified fix for AaKiYnto-fpHnCRkvlMg as 674fe6d {"rule":"tssecurity:S8707","file":"src/safety.ts","humanReview":true}
+[2026-12-23T10:50:28.046Z] [EVENT] [pr-heal] Pushed 3 PR self-heal commit(s) to night-shift; waiting for SonarCloud PR re-analysis...
+[2026-12-23T10:50:49.077Z] [INFO] [sonar] PR #1 Quality Gate: ERROR (3 open PR issue(s))
+[2026-12-23T10:51:04.640Z] [INFO] [sonar] PR #1 Quality Gate: ERROR (3 open PR issue(s))
+[2026-12-23T10:51:20.236Z] [INFO] [sonar] PR #1 Quality Gate: ERROR (3 open PR issue(s))
+[2026-12-23T10:51:35.989Z] [INFO] [sonar] PR #1 Quality Gate: ERROR (3 open PR issue(s))
+[2026-12-23T10:51:51.665Z] [INFO] [sonar] PR #1 Quality Gate: ERROR (3 open PR issue(s))
+[2026-12-23T10:52:07.524Z] [INFO] [sonar] PR #1 Quality Gate: ERROR (3 open PR issue(s))
+[2026-12-23T10:52:23.058Z] [INFO] [sonar] PR #1 Quality Gate: ERROR (3 open PR issue(s))
+[2026-12-23T10:52:23.059Z] [EVENT] [pr-heal] PR #1 Quality Gate is ERROR with 3 open PR issue(s); starting self-healing round 2
+[2026-12-23T10:52:24.969Z] [INFO] [inspector] Triaged 3 snapshot issue(s): 1 queued, 2 already committed, 0 two-strike skipped {"mode":"omega-gemini","humanReviewCount":1}
+[2026-12-23T10:52:25.919Z] [EVENT] [fixer] Starting fix attempt for AaKihpy8PaCm4-u9M70l (tssecurity:S8707) in src/cli.ts {"category":"security_review","humanReview":true}
+[2026-12-23T10:52:25.927Z] [INFO] [tirion] Invoking Tirion headless for AaKihpy8PaCm4-u9M70l (tssecurity:S8707) {"file":"src/cli.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T10:53:23.921Z] [EVENT] [fixer] Committed verified fix for AaKihpy8PaCm4-u9M70l as 9657541 {"rule":"tssecurity:S8707","file":"src/cli.ts","humanReview":true}
+[2026-12-23T10:55:09.899Z] [INFO] [sonar] PR #1 Quality Gate: ERROR (3 open PR issue(s))
+[2026-12-23T10:55:09.902Z] [EVENT] [pr-heal] PR #1 Quality Gate is ERROR with 3 open PR issue(s); starting self-healing round 1
+[2026-12-23T10:55:12.071Z] [INFO] [inspector] Triaged 3 snapshot issue(s): 3 queued, 0 already committed, 0 two-strike skipped {"mode":"omega-gemini","humanReviewCount":3}
+[2026-12-23T10:55:12.906Z] [EVENT] [fixer] Starting fix attempt for AaKihpy8PaCm4-u9M70l (tssecurity:S8707) in src/cli.ts {"category":"security_review","humanReview":true}
+[2026-12-23T10:55:12.911Z] [INFO] [tirion] Invoking Tirion headless for AaKihpy8PaCm4-u9M70l (tssecurity:S8707) {"file":"src/cli.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T10:55:59.433Z] [EVENT] [fixer] Committed verified fix for AaKihpy8PaCm4-u9M70l as db677db {"rule":"tssecurity:S8707","file":"src/cli.ts","humanReview":true}
+[2026-12-23T10:56:09.450Z] [EVENT] [fixer] Starting fix attempt for AaKiYnuQ-fpHnCRkvlMh (tssecurity:S8707) in src/cli.ts {"category":"security_review","humanReview":true}
+[2026-12-23T10:56:09.456Z] [INFO] [tirion] Invoking Tirion headless for AaKiYnuQ-fpHnCRkvlMh (tssecurity:S8707) {"file":"src/cli.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T10:56:48.038Z] [EVENT] [fixer] Committed verified fix for AaKiYnuQ-fpHnCRkvlMh as ae02c0b {"rule":"tssecurity:S8707","file":"src/cli.ts","humanReview":true}
+[2026-12-23T10:56:58.048Z] [EVENT] [fixer] Starting fix attempt for AaKiYnto-fpHnCRkvlMg (tssecurity:S8707) in src/safety.ts {"category":"security_review","humanReview":true}
+[2026-12-23T10:56:58.051Z] [INFO] [tirion] Invoking Tirion headless for AaKiYnto-fpHnCRkvlMg (tssecurity:S8707) {"file":"src/safety.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T10:57:40.205Z] [EVENT] [fixer] Committed verified fix for AaKiYnto-fpHnCRkvlMg as 1ba1272 {"rule":"tssecurity:S8707","file":"src/safety.ts","humanReview":true}
+[2026-12-23T10:57:54.512Z] [EVENT] [pr-heal] Pushed 3 PR self-heal commit(s) to night-shift; waiting for SonarCloud PR re-analysis...
+[2026-12-23T10:58:15.171Z] [INFO] [sonar] PR #1 Quality Gate: ERROR (3 open PR issue(s))
+[2026-12-23T10:58:30.707Z] [INFO] [sonar] PR #1 Quality Gate: ERROR (3 open PR issue(s))
+[2026-12-23T10:58:46.373Z] [INFO] [sonar] PR #1 Quality Gate: ERROR (3 open PR issue(s))
+[2026-12-23T10:59:02.143Z] [INFO] [sonar] PR #1 Quality Gate: ERROR (3 open PR issue(s))
+[2026-12-23T10:59:17.914Z] [INFO] [sonar] PR #1 Quality Gate: ERROR (3 open PR issue(s))
+[2026-12-23T10:59:33.580Z] [INFO] [sonar] PR #1 Quality Gate: ERROR (3 open PR issue(s))
+[2026-12-23T10:59:49.248Z] [INFO] [sonar] PR #1 Quality Gate: ERROR (3 open PR issue(s))
+[2026-12-23T10:59:49.249Z] [EVENT] [pr-heal] PR #1 Quality Gate is ERROR with 3 open PR issue(s); starting self-healing round 2
+[2026-12-23T10:59:52.445Z] [INFO] [inspector] Triaged 3 snapshot issue(s): 3 queued, 0 already committed, 0 two-strike skipped {"mode":"omega-gemini","humanReviewCount":3}
+[2026-12-23T10:59:53.030Z] [EVENT] [fixer] Starting fix attempt for AaKihpy8PaCm4-u9M70l (tssecurity:S8707) in src/cli.ts {"category":"security_review","humanReview":true}
+[2026-12-23T10:59:53.032Z] [INFO] [tirion] Invoking Tirion headless for AaKihpy8PaCm4-u9M70l (tssecurity:S8707) {"file":"src/cli.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T11:00:39.312Z] [EVENT] [fixer] Committed verified fix for AaKihpy8PaCm4-u9M70l as 3b0d034 {"rule":"tssecurity:S8707","file":"src/cli.ts","humanReview":true}
+[2026-12-23T11:00:49.324Z] [EVENT] [fixer] Starting fix attempt for AaKiYnuQ-fpHnCRkvlMh (tssecurity:S8707) in src/cli.ts {"category":"security_review","humanReview":true}
+[2026-12-23T11:00:49.328Z] [INFO] [tirion] Invoking Tirion headless for AaKiYnuQ-fpHnCRkvlMh (tssecurity:S8707) {"file":"src/cli.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T11:01:31.493Z] [EVENT] [fixer] Committed verified fix for AaKiYnuQ-fpHnCRkvlMh as c0ff678 {"rule":"tssecurity:S8707","file":"src/cli.ts","humanReview":true}
+[2026-12-23T11:01:41.500Z] [EVENT] [fixer] Starting fix attempt for AaKiYnto-fpHnCRkvlMg (tssecurity:S8707) in src/safety.ts {"category":"security_review","humanReview":true}
+[2026-12-23T11:01:41.503Z] [INFO] [tirion] Invoking Tirion headless for AaKiYnto-fpHnCRkvlMg (tssecurity:S8707) {"file":"src/safety.ts","model":"gemini-3.5-flash-lite","permissionMode":"allow-and-record","attempt":1}
+[2026-12-23T11:02:49.392Z] [EVENT] [fixer] Committed verified fix for AaKiYnto-fpHnCRkvlMg as fa237ea {"rule":"tssecurity:S8707","file":"src/safety.ts","humanReview":true}
+[2026-12-23T11:03:03.234Z] [EVENT] [pr-heal] Pushed 3 PR self-heal commit(s) to night-shift; waiting for SonarCloud PR re-analysis...
+[2026-12-23T11:03:23.882Z] [INFO] [sonar] PR #1 Quality Gate: ERROR (3 open PR issue(s))
+[2026-12-23T11:03:39.552Z] [INFO] [sonar] PR #1 Quality Gate: ERROR (3 open PR issue(s))
+[2026-12-23T11:03:55.421Z] [INFO] [sonar] PR #1 Quality Gate: ERROR (3 open PR issue(s))
+[2026-12-23T11:04:11.193Z] [INFO] [sonar] PR #1 Quality Gate: ERROR (3 open PR issue(s))
+[2026-12-23T11:04:26.866Z] [INFO] [sonar] PR #1 Quality Gate: ERROR (3 open PR issue(s))
+[2026-12-23T11:04:42.633Z] [INFO] [sonar] PR #1 Quality Gate: ERROR (3 open PR issue(s))
+[2026-12-23T11:04:58.403Z] [INFO] [sonar] PR #1 Quality Gate: ERROR (3 open PR issue(s))
+[2026-12-23T11:05:01.787Z] [WARN] [reporter] Commentary verification failed on attempt 1: Profanity found (FORBIDDEN): damn
+[2026-12-23T11:05:05.991Z] [INFO] [reporter] Sysadmin commentary passed strict zero-digit placeholder verification on attempt 2
+[2026-12-23T11:05:07.384Z] [INFO] [audio] Synthesizing natural spoken voicemail via Gemini TTS (Charon voice)
+[2026-12-23T11:05:41.374Z] [EVENT] [audio] Saved Gemini TTS handover audio to D:\KaranH\hackathons\26_nightshift\night-shift\runs\morning-report.wav {"durationSec":39.4}
+[2026-12-23T11:05:41.439Z] [INFO] [reporter] Wrote Morning Report to D:\KaranH\hackathons\26_nightshift\night-shift\runs\morning-report.md {"usedFallback":false,"shiftStatus":"COMPLETED","audioProvider":"gemini-tts","htmlViewerPath":"D:\\KaranH\\hackathons\\26_nightshift\\night-shift\\runs\\morning-report.html"}

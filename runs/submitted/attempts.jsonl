@@ -1,0 +1,108 @@
+{"timestamp":"2026-12-23T04:10:28.215Z","issueKey":"AaKfkQCXGYiqt3Rgn1sh","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"started"}
+{"timestamp":"2026-12-23T04:11:03.996Z","issueKey":"AaKfkQCXGYiqt3Rgn1sh","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"finished","commitSha":"7d89a51"}
+{"timestamp":"2026-12-23T04:11:14.007Z","issueKey":"AaKfkQCXGYiqt3Rgn1si","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"started"}
+{"timestamp":"2026-12-23T04:11:47.303Z","issueKey":"AaKfkQCXGYiqt3Rgn1si","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"finished","commitSha":"a9cf641"}
+{"timestamp":"2026-12-23T04:11:57.307Z","issueKey":"AaKfkQCXGYiqt3Rgn1sj","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"started"}
+{"timestamp":"2026-12-23T04:12:25.775Z","issueKey":"AaKfkQCXGYiqt3Rgn1sj","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"finished","commitSha":"f560a1b"}
+{"timestamp":"2026-12-23T04:12:35.784Z","issueKey":"AaKfkQCXGYiqt3Rgn1sk","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"started"}
+{"timestamp":"2026-12-23T04:13:03.668Z","issueKey":"AaKfkQCXGYiqt3Rgn1sk","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"finished","commitSha":"02c9d4a"}
+{"timestamp":"2026-12-23T04:13:13.676Z","issueKey":"AaKfkQCXGYiqt3Rgn1sl","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"started"}
+{"timestamp":"2026-12-23T04:14:06.296Z","issueKey":"AaKfkQCXGYiqt3Rgn1sl","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"finished","commitSha":"165bf86"}
+{"timestamp":"2026-12-23T04:14:16.307Z","issueKey":"AaKfkQCXGYiqt3Rgn1sm","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"started"}
+{"timestamp":"2026-12-23T04:14:52.778Z","issueKey":"AaKfkQCXGYiqt3Rgn1sm","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"finished","commitSha":"bff14f7"}
+{"timestamp":"2026-12-23T04:15:02.793Z","issueKey":"AaKfkQCXGYiqt3Rgn1sn","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"started"}
+{"timestamp":"2026-12-23T04:15:32.990Z","issueKey":"AaKfkQCXGYiqt3Rgn1sn","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"finished","commitSha":"5bf6a35"}
+{"timestamp":"2026-12-23T04:15:43.004Z","issueKey":"AaKfkQCXGYiqt3Rgn1so","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"started"}
+{"timestamp":"2026-12-23T04:16:14.966Z","issueKey":"AaKfkQCXGYiqt3Rgn1so","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"finished","commitSha":"0506204"}
+{"timestamp":"2026-12-23T04:16:24.975Z","issueKey":"AaKfkQCXGYiqt3Rgn1sp","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"started"}
+{"timestamp":"2026-12-23T04:16:55.113Z","issueKey":"AaKfkQCXGYiqt3Rgn1sp","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"failed","reason":"No workspace diff produced by fixer"}
+{"timestamp":"2026-12-23T04:16:55.119Z","issueKey":"AaKfkQCXGYiqt3Rgn1sq","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"started"}
+{"timestamp":"2026-12-23T04:17:22.371Z","issueKey":"AaKfkQCXGYiqt3Rgn1sq","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"finished","commitSha":"fc5cb3a"}
+{"timestamp":"2026-12-23T04:17:32.383Z","issueKey":"AaKfkQCXGYiqt3Rgn1sr","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"started"}
+{"timestamp":"2026-12-23T04:18:15.153Z","issueKey":"AaKfkQCXGYiqt3Rgn1sr","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"failed","reason":"Tirion exited 1 (gemini-3.5-flash-lite): tirion: session sess_a63e8db90d36d0d5\ntool: read_slice, public/index.html\ntool: read_slice, public/index.html\ntool: grep, <input\ntool: read_slice, public/index.html\ntool: read_slice, public/index.html\npermission: shell, allowed once without asking\ntool: shell, npm test\npermission: shell, npm test, allowed once without asking\ntool: shell, npm test, denied: the shell approval context changed again b"}
+{"timestamp":"2026-12-23T04:18:15.157Z","issueKey":"AaKfkQCXGYiqt3Rgn1ss","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"started"}
+{"timestamp":"2026-12-23T04:19:20.710Z","issueKey":"AaKfkQCXGYiqt3Rgn1ss","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"finished","commitSha":"355d637"}
+{"timestamp":"2026-12-23T04:19:30.725Z","issueKey":"AaKfkQCXGYiqt3Rgn1st","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"started"}
+{"timestamp":"2026-12-23T04:20:08.159Z","issueKey":"AaKfkQCXGYiqt3Rgn1st","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"finished","commitSha":"9baba3c"}
+{"timestamp":"2026-12-23T04:20:18.183Z","issueKey":"AaKfkQCXGYiqt3Rgn1su","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"started"}
+{"timestamp":"2026-12-23T04:20:49.866Z","issueKey":"AaKfkQCXGYiqt3Rgn1su","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"finished","commitSha":"65574cc"}
+{"timestamp":"2026-12-23T04:20:59.876Z","issueKey":"AaKM4SxPS6vKHFKCZiSO","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"started"}
+{"timestamp":"2026-12-23T04:21:29.619Z","issueKey":"AaKM4SxPS6vKHFKCZiSO","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"failed","reason":"No workspace diff produced by fixer"}
+{"timestamp":"2026-12-23T04:21:29.624Z","issueKey":"AaKNKEvRzAHrD9iMloDn","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"started"}
+{"timestamp":"2026-12-23T04:22:03.443Z","issueKey":"AaKNKEvRzAHrD9iMloDn","rule":"Web:InputWithoutLabelCheck","file":"public/index.html","status":"finished","commitSha":"26b0255"}
+{"timestamp":"2026-12-23T04:22:13.447Z","issueKey":"AaKfkQCQGYiqt3Rgn1sa","rule":"typescript:S7773","file":"src/analytics.ts","status":"started"}
+{"timestamp":"2026-12-23T04:22:43.158Z","issueKey":"AaKfkQCQGYiqt3Rgn1sa","rule":"typescript:S7773","file":"src/analytics.ts","status":"finished","commitSha":"dc682ef"}
+{"timestamp":"2026-12-23T04:22:53.169Z","issueKey":"AaKfkQCQGYiqt3Rgn1sb","rule":"typescript:S7773","file":"src/analytics.ts","status":"started"}
+{"timestamp":"2026-12-23T04:23:28.535Z","issueKey":"AaKfkQCQGYiqt3Rgn1sb","rule":"typescript:S7773","file":"src/analytics.ts","status":"finished","commitSha":"cc1de8c"}
+{"timestamp":"2026-12-23T04:23:38.542Z","issueKey":"AaKfkQCQGYiqt3Rgn1sc","rule":"typescript:S7773","file":"src/analytics.ts","status":"started"}
+{"timestamp":"2026-12-23T04:24:20.471Z","issueKey":"AaKfkQCQGYiqt3Rgn1sc","rule":"typescript:S7773","file":"src/analytics.ts","status":"failed","reason":"Tirion exited 1 (gemini-3.5-flash-lite): tirion: session sess_232592ea7484d01b\ntool: read_slice, src/analytics.ts\ntool: grep, isFinite\ntool: grep, isFinite\ntool: read_slice, src/cli.ts\ntool: read_slice, src/formatters.ts\ntool: read_slice, src/formatters.ts\ntool: read_slice, src/formatters.ts\ntool: apply_patch, src/formatters.ts\npermission: shell, allowed once without asking\ntool: shell, npm test\npermission: shell, npm test, allowed once "}
+{"timestamp":"2026-12-23T04:24:20.475Z","issueKey":"AaKfkQCQGYiqt3Rgn1sf","rule":"typescript:S7773","file":"src/analytics.ts","status":"started"}
+{"timestamp":"2026-12-23T04:31:58.564Z","issueKey":"AaKfkQCQGYiqt3Rgn1sf","rule":"typescript:S7773","file":"src/analytics.ts","status":"failed","reason":"Tirion exited 1 (gemini-3.5-flash-lite): tirion: session sess_305b6e4eec6f30a3\ntool: read_slice, src/analytics.ts\ntool: grep, isFinite\ntool: read_slice, src/analytics.ts\ntool: grep, \\bisFinite\\b\ntool: apply_patch, src/analytics.ts\ntool: shell, npm test\ntool: shell, npm test, failed: the apply_patch call before it in this response (call 1) failed, so this command was skipped: it would have checked the files that edit left unchanged; run i"}
+{"timestamp":"2026-12-23T04:31:58.568Z","issueKey":"AaKfkQCQGYiqt3Rgn1sg","rule":"typescript:S7773","file":"src/analytics.ts","status":"started"}
+{"timestamp":"2026-12-23T04:33:22.011Z","issueKey":"AaKfkQCQGYiqt3Rgn1sg","rule":"typescript:S7773","file":"src/analytics.ts","status":"finished","commitSha":"43268e6"}
+{"timestamp":"2026-12-23T04:33:32.025Z","issueKey":"AaKM4SxNS6vKHFKCZiSG","rule":"typescript:S7773","file":"src/cli.ts","status":"started"}
+{"timestamp":"2026-12-23T04:34:33.986Z","issueKey":"AaKM4SxNS6vKHFKCZiSG","rule":"typescript:S7773","file":"src/cli.ts","status":"failed","reason":"Tirion exited 1 (gemini-3.5-flash-lite): tirion: session sess_8de4100762771781\ntool: read_slice, src/cli.ts\ntool: grep, isNaN\ntool: grep, \\bisNaN\\(\npermission: shell, allowed once without asking\ntool: shell, npm test\npermission: shell, npm test, allowed once without asking\ntool: shell, npm test, denied: the shell approval context changed again before process creation; the command was not started\ntool: grep, isNaN\\(\ntool: apply_patch, src"}
+{"timestamp":"2026-12-23T04:34:33.989Z","issueKey":"AaKM4SxNS6vKHFKCZiSH","rule":"typescript:S7773","file":"src/cli.ts","status":"started"}
+{"timestamp":"2026-12-23T04:35:03.781Z","issueKey":"AaKM4SxNS6vKHFKCZiSH","rule":"typescript:S7773","file":"src/cli.ts","status":"failed","reason":"Tirion exited 1 (gemini-3.5-flash-lite): tirion: session sess_7dc2827ed4ec5d6a\ntool: read_slice, src/cli.ts\ntool: grep, isNaN\ntool: grep, isNaN\ntool: grep, isNaN\\s*\\(\ntool: grep, [^a-zA-Z0-9_$]isNaN\\s*\\(\npermission: shell, allowed once without asking\ntool: shell, npm test\npermission: shell, npm test, allowed once without asking\ntool: shell, npm test, denied: the shell approval context changed again before process creation; the command wa"}
+{"timestamp":"2026-12-23T04:35:03.785Z","issueKey":"AaKM4SxNS6vKHFKCZiSI","rule":"typescript:S7773","file":"src/cli.ts","status":"started"}
+{"timestamp":"2026-12-23T04:36:10.901Z","issueKey":"AaKM4SxNS6vKHFKCZiSI","rule":"typescript:S7773","file":"src/cli.ts","status":"finished","commitSha":"b09d708"}
+{"timestamp":"2026-12-23T04:36:20.920Z","issueKey":"AaKfkQAtGYiqt3Rgn1sS","rule":"typescript:S7773","file":"src/dashboard.ts","status":"started"}
+{"timestamp":"2026-12-23T04:36:48.375Z","issueKey":"AaKfkQAtGYiqt3Rgn1sS","rule":"typescript:S7773","file":"src/dashboard.ts","status":"finished","commitSha":"f4e8fa3"}
+{"timestamp":"2026-12-23T04:36:58.392Z","issueKey":"AaKM4SxKS6vKHFKCZiSE","rule":"typescript:S7773","file":"src/dashboard.ts","status":"started"}
+{"timestamp":"2026-12-23T04:38:08.343Z","issueKey":"AaKM4SxKS6vKHFKCZiSE","rule":"typescript:S7773","file":"src/dashboard.ts","status":"failed","reason":"No workspace diff produced by fixer"}
+{"timestamp":"2026-12-23T04:38:08.348Z","issueKey":"AaKM4SxKS6vKHFKCZiSF","rule":"typescript:S7773","file":"src/dashboard.ts","status":"started"}
+{"timestamp":"2026-12-23T04:38:35.153Z","issueKey":"AaKM4SxKS6vKHFKCZiSF","rule":"typescript:S7773","file":"src/dashboard.ts","status":"finished","commitSha":"7a67358"}
+{"timestamp":"2026-12-23T04:38:45.160Z","issueKey":"AaKfkQCHGYiqt3Rgn1sT","rule":"typescript:S7773","file":"src/formatters.ts","status":"started"}
+{"timestamp":"2026-12-23T04:39:12.013Z","issueKey":"AaKfkQCHGYiqt3Rgn1sT","rule":"typescript:S7773","file":"src/formatters.ts","status":"finished","commitSha":"f9f4a79"}
+{"timestamp":"2026-12-23T04:39:22.019Z","issueKey":"AaKfkQCHGYiqt3Rgn1sU","rule":"typescript:S7773","file":"src/formatters.ts","status":"started"}
+{"timestamp":"2026-12-23T04:39:57.586Z","issueKey":"AaKfkQCHGYiqt3Rgn1sU","rule":"typescript:S7773","file":"src/formatters.ts","status":"failed","reason":"Tirion exited 1 (gemini-3.5-flash-lite): tirion: session sess_ee3f1dc2f954b2cb\ntool: read_slice, src/formatters.ts\ntool: grep, isNaN\ntool: grep, isNaN\ntool: grep, isNaN\\(\ntool: read_slice, src/formatters.ts\npermission: shell, allowed once without asking\ntool: shell, npm test\npermission: shell, npm test, allowed once without asking\ntool: shell, npm test, denied: the shell approval context changed again before process creation; the command"}
+{"timestamp":"2026-12-23T04:39:57.590Z","issueKey":"AaKfkQCHGYiqt3Rgn1sV","rule":"typescript:S7773","file":"src/formatters.ts","status":"started"}
+{"timestamp":"2026-12-23T04:41:11.153Z","issueKey":"AaKfkQCHGYiqt3Rgn1sV","rule":"typescript:S7773","file":"src/formatters.ts","status":"finished","commitSha":"a312da8"}
+{"timestamp":"2026-12-23T04:41:21.167Z","issueKey":"AaKfkQCHGYiqt3Rgn1sW","rule":"typescript:S7773","file":"src/formatters.ts","status":"started"}
+{"timestamp":"2026-12-23T04:41:58.880Z","issueKey":"AaKfkQCHGYiqt3Rgn1sW","rule":"typescript:S7773","file":"src/formatters.ts","status":"finished","commitSha":"567c097"}
+{"timestamp":"2026-12-23T04:42:08.886Z","issueKey":"AaKfkQCHGYiqt3Rgn1sX","rule":"typescript:S7773","file":"src/formatters.ts","status":"started"}
+{"timestamp":"2026-12-23T04:43:32.916Z","issueKey":"AaKfkQCHGYiqt3Rgn1sX","rule":"typescript:S7773","file":"src/formatters.ts","status":"failed","reason":"No workspace diff produced by fixer"}
+{"timestamp":"2026-12-23T04:43:32.921Z","issueKey":"AaKfkQCHGYiqt3Rgn1sY","rule":"typescript:S7773","file":"src/formatters.ts","status":"started"}
+{"timestamp":"2026-12-23T04:43:56.399Z","issueKey":"AaKfkQCHGYiqt3Rgn1sY","rule":"typescript:S7773","file":"src/formatters.ts","status":"failed","reason":"No workspace diff produced by fixer"}
+{"timestamp":"2026-12-23T04:43:56.403Z","issueKey":"AaKNKEvGzAHrD9iMloDj","rule":"typescript:S7773","file":"src/safety.ts","status":"started"}
+{"timestamp":"2026-12-23T04:45:08.321Z","issueKey":"AaKNKEvGzAHrD9iMloDj","rule":"typescript:S7773","file":"src/safety.ts","status":"failed","reason":"No workspace diff produced by fixer"}
+{"timestamp":"2026-12-23T04:45:08.326Z","issueKey":"AaKNKEvGzAHrD9iMloDk","rule":"typescript:S7773","file":"src/safety.ts","status":"started"}
+{"timestamp":"2026-12-23T04:45:38.782Z","issueKey":"AaKNKEvGzAHrD9iMloDk","rule":"typescript:S7773","file":"src/safety.ts","status":"finished","commitSha":"c92bf5c"}
+{"timestamp":"2026-12-23T04:45:48.796Z","issueKey":"AaKfkQCQGYiqt3Rgn1sd","rule":"typescript:S2871","file":"src/analytics.ts","status":"started"}
+{"timestamp":"2026-12-23T04:46:18.955Z","issueKey":"AaKfkQCQGYiqt3Rgn1sd","rule":"typescript:S2871","file":"src/analytics.ts","status":"finished","commitSha":"fd5f70c"}
+{"timestamp":"2026-12-23T04:46:28.977Z","issueKey":"AaKfkQCQGYiqt3Rgn1se","rule":"typescript:S2871","file":"src/analytics.ts","status":"started"}
+{"timestamp":"2026-12-23T04:46:57.393Z","issueKey":"AaKfkQCQGYiqt3Rgn1se","rule":"typescript:S2871","file":"src/analytics.ts","status":"finished","commitSha":"05b42c0"}
+{"timestamp":"2026-12-23T04:47:07.421Z","issueKey":"AaKfkQCHGYiqt3Rgn1sZ","rule":"typescript:S2871","file":"src/formatters.ts","status":"started"}
+{"timestamp":"2026-12-23T04:47:40.374Z","issueKey":"AaKfkQCHGYiqt3Rgn1sZ","rule":"typescript:S2871","file":"src/formatters.ts","status":"finished","commitSha":"c6d82f9"}
+{"timestamp":"2026-12-23T04:47:50.378Z","issueKey":"AaKM4SvvS6vKHFKCZiSC","rule":"typescript:S2871","file":"src/insights.ts","status":"started"}
+{"timestamp":"2026-12-23T04:48:34.458Z","issueKey":"AaKM4SvvS6vKHFKCZiSC","rule":"typescript:S2871","file":"src/insights.ts","status":"finished","commitSha":"603f0a0"}
+{"timestamp":"2026-12-23T04:48:44.466Z","issueKey":"AaKNKEttzAHrD9iMloDh","rule":"typescript:S2871","file":"src/insights.ts","status":"started"}
+{"timestamp":"2026-12-23T04:49:14.880Z","issueKey":"AaKNKEttzAHrD9iMloDh","rule":"typescript:S2871","file":"src/insights.ts","status":"finished","commitSha":"f0eb6b8"}
+{"timestamp":"2026-12-23T04:49:24.897Z","issueKey":"AaKNKEu_zAHrD9iMloDi","rule":"typescript:S2871","file":"src/org.ts","status":"started"}
+{"timestamp":"2026-12-23T04:50:03.261Z","issueKey":"AaKNKEu_zAHrD9iMloDi","rule":"typescript:S2871","file":"src/org.ts","status":"finished","commitSha":"dbd7dca"}
+{"timestamp":"2026-12-23T04:50:13.272Z","issueKey":"AaKM4SxNS6vKHFKCZiSJ","rule":"tssecurity:S8707","file":"src/cli.ts","status":"started"}
+{"timestamp":"2026-12-23T04:50:49.944Z","issueKey":"AaKM4SxNS6vKHFKCZiSJ","rule":"tssecurity:S8707","file":"src/cli.ts","status":"finished","commitSha":"eff3d85"}
+{"timestamp":"2026-12-23T04:50:59.951Z","issueKey":"AaKM4SxNS6vKHFKCZiSK","rule":"tssecurity:S8707","file":"src/cli.ts","status":"started"}
+{"timestamp":"2026-12-23T04:51:59.143Z","issueKey":"AaKM4SxNS6vKHFKCZiSK","rule":"tssecurity:S8707","file":"src/cli.ts","status":"finished","commitSha":"d632382"}
+{"timestamp":"2026-12-23T04:52:09.161Z","issueKey":"AaKNKEvGzAHrD9iMloDl","rule":"tssecurity:S8707","file":"src/safety.ts","status":"started"}
+{"timestamp":"2026-12-23T04:53:13.535Z","issueKey":"AaKNKEvGzAHrD9iMloDl","rule":"tssecurity:S8707","file":"src/safety.ts","status":"finished","commitSha":"1c3f6c3"}
+{"timestamp":"2026-12-23T10:46:40.800Z","issueKey":"AaKiYnuQ-fpHnCRkvlMh","rule":"tssecurity:S8707","file":"src/cli.ts","status":"started"}
+{"timestamp":"2026-12-23T10:47:41.068Z","issueKey":"AaKiYnuQ-fpHnCRkvlMh","rule":"tssecurity:S8707","file":"src/cli.ts","status":"finished","commitSha":"81acef7"}
+{"timestamp":"2026-12-23T10:47:51.083Z","issueKey":"AaKiYnuQ-fpHnCRkvlMi","rule":"tssecurity:S8707","file":"src/cli.ts","status":"started"}
+{"timestamp":"2026-12-23T10:49:03.054Z","issueKey":"AaKiYnuQ-fpHnCRkvlMi","rule":"tssecurity:S8707","file":"src/cli.ts","status":"finished","commitSha":"237b3e5"}
+{"timestamp":"2026-12-23T10:49:13.069Z","issueKey":"AaKiYnto-fpHnCRkvlMg","rule":"tssecurity:S8707","file":"src/safety.ts","status":"started"}
+{"timestamp":"2026-12-23T10:50:14.747Z","issueKey":"AaKiYnto-fpHnCRkvlMg","rule":"tssecurity:S8707","file":"src/safety.ts","status":"finished","commitSha":"674fe6d"}
+{"timestamp":"2026-12-23T10:52:25.916Z","issueKey":"AaKihpy8PaCm4-u9M70l","rule":"tssecurity:S8707","file":"src/cli.ts","status":"started"}
+{"timestamp":"2026-12-23T10:53:23.920Z","issueKey":"AaKihpy8PaCm4-u9M70l","rule":"tssecurity:S8707","file":"src/cli.ts","status":"finished","commitSha":"9657541"}
+{"timestamp":"2026-12-23T10:55:12.905Z","issueKey":"AaKihpy8PaCm4-u9M70l","rule":"tssecurity:S8707","file":"src/cli.ts","status":"started"}
+{"timestamp":"2026-12-23T10:55:59.433Z","issueKey":"AaKihpy8PaCm4-u9M70l","rule":"tssecurity:S8707","file":"src/cli.ts","status":"finished","commitSha":"db677db"}
+{"timestamp":"2026-12-23T10:56:09.449Z","issueKey":"AaKiYnuQ-fpHnCRkvlMh","rule":"tssecurity:S8707","file":"src/cli.ts","status":"started"}
+{"timestamp":"2026-12-23T10:56:48.037Z","issueKey":"AaKiYnuQ-fpHnCRkvlMh","rule":"tssecurity:S8707","file":"src/cli.ts","status":"finished","commitSha":"ae02c0b"}
+{"timestamp":"2026-12-23T10:56:58.047Z","issueKey":"AaKiYnto-fpHnCRkvlMg","rule":"tssecurity:S8707","file":"src/safety.ts","status":"started"}
+{"timestamp":"2026-12-23T10:57:40.205Z","issueKey":"AaKiYnto-fpHnCRkvlMg","rule":"tssecurity:S8707","file":"src/safety.ts","status":"finished","commitSha":"1ba1272"}
+{"timestamp":"2026-12-23T10:59:53.030Z","issueKey":"AaKihpy8PaCm4-u9M70l","rule":"tssecurity:S8707","file":"src/cli.ts","status":"started"}
+{"timestamp":"2026-12-23T11:00:39.312Z","issueKey":"AaKihpy8PaCm4-u9M70l","rule":"tssecurity:S8707","file":"src/cli.ts","status":"finished","commitSha":"3b0d034"}
+{"timestamp":"2026-12-23T11:00:49.323Z","issueKey":"AaKiYnuQ-fpHnCRkvlMh","rule":"tssecurity:S8707","file":"src/cli.ts","status":"started"}
+{"timestamp":"2026-12-23T11:01:31.493Z","issueKey":"AaKiYnuQ-fpHnCRkvlMh","rule":"tssecurity:S8707","file":"src/cli.ts","status":"finished","commitSha":"c0ff678"}
+{"timestamp":"2026-12-23T11:01:41.499Z","issueKey":"AaKiYnto-fpHnCRkvlMg","rule":"tssecurity:S8707","file":"src/safety.ts","status":"started"}
+{"timestamp":"2026-12-23T11:02:49.392Z","issueKey":"AaKiYnto-fpHnCRkvlMg","rule":"tssecurity:S8707","file":"src/safety.ts","status":"finished","commitSha":"fa237ea"}

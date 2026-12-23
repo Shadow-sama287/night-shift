@@ -1,0 +1,40 @@
+{
+  "name": "night-shift",
+  "version": "1.0.0",
+  "description": "Code Janitor with an Attitude — autonomous overnight SonarQube remediation powered by Omega + Tirion",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "preflight": "tsx src/preflight.ts",
+    "shift": "tsx src/index.ts",
+    "shift:dry": "tsx src/index.ts --dry-run",
+    "report": "tsx src/report-cli.ts",
+    "pr:heal": "tsx src/pr-heal.ts",
+    "test:crash": "tsx src/test-crash.ts",
+    "prepare-logs": "tsx src/prepare-logs.ts"
+  },
+  "keywords": [
+    "night-shift",
+    "omega",
+    "tirion",
+    "sonarqube",
+    "autonomous-agents"
+  ],
+  "author": "Karan Chavan",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "^1.5.0",
+    "@future-agi/omega-memory": "^1.5.0",
+    "@future-agi/omega-sdk": "^1.5.0",
+    "dotenv": "^18.0.10"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
