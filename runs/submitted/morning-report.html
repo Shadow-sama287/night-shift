@@ -1,69 +1,1304 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Night Shift — Morning Handover</title>
 <style>
-  :root{--bg:#0b101b;--card:#131b2b;--border:#243049;--text:#e6edf7;--muted:#93a4be;--accent:#38bdf8;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.6}
-  .wrap{max-width:920px;margin:0 auto;padding:2rem 1.25rem 4rem}
-  header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
-  h1{margin:0;font-size:1.65rem;letter-spacing:-.02em}
-  .badge{display:inline-block;padding:.25rem .65rem;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.04em}
-  .badge-ok{background:rgba(74,222,128,.15);color:var(--ok)}
-  .badge-bad{background:rgba(248,113,113,.18);color:var(--bad)}
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-bottom:1.25rem}
-  @media(max-width:680px){.kpis{grid-template-columns:repeat(2,1fr)}}
-  .kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.85rem 1rem}
-  .kpi .v{font-size:1.45rem;font-weight:800;font-variant-numeric:tabular-nums}
-  .kpi .l{font-size:.78rem;color:var(--muted)}
-  .audio-card{background:linear-gradient(135deg,rgba(56,189,248,.12),var(--card));border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:1.25rem}
-  .audio-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
-  .kicker{font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--accent)}
-  .audio-title{font-weight:700;font-size:1rem}
-  .dl-link{color:var(--accent);text-decoration:none;font-size:.85rem;font-weight:600}
-  audio{width:100%}
-  .transcript{margin-top:.7rem;font-size:.86rem;color:var(--muted)}
-  .transcript summary{cursor:pointer;color:var(--accent);font-weight:600}
-  .transcript p{margin:.45rem 0 0;color:var(--text)}
-  .md-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.35rem 1.5rem}
-  pre{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88rem;margin:0;color:var(--text)}
-  .foot{margin-top:1rem;font-size:.8rem;color:var(--muted)}
+  :root {
+    --bg: #faf8f4;
+    --surface: #f2eee6;
+    --ink: #1a1916;
+    --ink-2: #57534a;
+    --ink-3: #857f73;
+    --line: #e4dfd4;
+    --accent: #bf5428;
+    --accent-soft: rgba(191, 84, 40, .10);
+    --ok: #266a4b;
+    --ok-soft: rgba(38, 106, 75, .10);
+    --warn: #a15c07;
+    --warn-soft: rgba(161, 92, 7, .11);
+    --bad: #b42318;
+    --bad-soft: rgba(180, 35, 24, .11);
+    --sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, Consolas, monospace;
+  }
+  [data-theme="dark"] {
+    --bg: #141311;
+    --surface: #1c1a17;
+    --ink: #f1ede4;
+    --ink-2: #a8a296;
+    --ink-3: #787268;
+    --line: #292622;
+    --accent: #e07a4d;
+    --accent-soft: rgba(224, 122, 77, .14);
+    --ok: #5bc08c;
+    --ok-soft: rgba(91, 192, 140, .13);
+    --warn: #e5a93c;
+    --warn-soft: rgba(229, 169, 60, .14);
+    --bad: #f0655c;
+    --bad-soft: rgba(240, 101, 92, .14);
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color .2s ease, color .2s ease;
+  }
+  ::selection { background: var(--accent-soft); color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+  .page { max-width: 780px; margin: 0 auto; padding: 2.25rem 1.5rem 5rem; }
+  .mono { font-family: var(--mono); font-size: .84em; }
+  .num { font-variant-numeric: tabular-nums; }
+  .quiet { color: var(--ink-3); font-size: .92rem; margin: 0; }
+
+  /* Top Navigation Strip */
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+    padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); margin-bottom: 2.5rem;
+    font-size: .86rem; color: var(--ink-2);
+  }
+  .topbar-left { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
+  .brand { font-family: var(--mono); font-weight: 600; color: var(--ink); letter-spacing: -.01em; }
+  .sep { color: var(--line); }
+  .status { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; }
+  .status-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .status-ok { color: var(--ok); }
+  .status-bad { color: var(--bad); }
+  .topbar-right { display: flex; align-items: center; gap: .9rem; }
+  .top-link {
+    color: var(--ink); text-decoration: none; font-weight: 600;
+    text-underline-offset: 4px; transition: color .15s ease;
+  }
+  .top-link:hover { color: var(--accent); text-decoration: underline; }
+  .theme-btn {
+    border: 1px solid var(--line); background: transparent; color: var(--ink-2);
+    border-radius: 999px; padding: .26rem .72rem; font: inherit; font-size: .82rem; font-weight: 500;
+    cursor: pointer; transition: border-color .15s ease, color .15s ease;
+  }
+  .theme-btn:hover { border-color: var(--ink-2); color: var(--ink); }
+
+  /* Hero */
+  .hero { margin-bottom: 2rem; }
+  h1 {
+    margin: 0; font-size: clamp(2rem, 4.5vw, 2.7rem); font-weight: 700;
+    letter-spacing: -.03em; line-height: 1.12;
+  }
+  .hero-sub { margin: .55rem 0 0; color: var(--ink-2); font-size: .95rem; }
+
+  /* Inline Stat Strip (no KPI box grid) */
+  .stat-strip {
+    display: flex; flex-wrap: wrap; gap: 1.25rem 2.25rem;
+    margin-top: 1.65rem; padding: 1.1rem 0;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .stat-item { text-decoration: none; color: inherit; }
+  .stat-item:hover .stat-val { color: var(--accent); }
+  .stat-val {
+    display: block; font-size: 1.35rem; font-weight: 700; line-height: 1.15;
+    letter-spacing: -.02em; font-variant-numeric: tabular-nums; transition: color .15s ease;
+  }
+  .stat-lbl { display: block; font-size: .8rem; color: var(--ink-3); margin-top: .15rem; }
+
+  /* Voicemail Strip (one authored minimal interactive piece) */
+  .voicemail {
+    background: var(--surface); border-radius: 12px; padding: 1rem 1.15rem; margin-bottom: 2.5rem;
+  }
+  .vm-bar { display: flex; align-items: center; gap: .95rem; }
+  .play-btn {
+    width: 40px; height: 40px; border-radius: 50%; border: none; flex-shrink: 0;
+    background: var(--ink); color: var(--bg); display: grid; place-items: center;
+    cursor: pointer; transition: transform .15s ease, background-color .15s ease;
+  }
+  .play-btn:hover { background: var(--accent); transform: scale(1.04); }
+  .vm-info { flex: 1; min-width: 0; }
+  .vm-row { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; margin-bottom: .45rem; }
+  .vm-title { font-size: .9rem; font-weight: 600; color: var(--ink); }
+  .vm-time { color: var(--ink-3); font-size: .78rem; font-variant-numeric: tabular-nums; }
+  .scrubber {
+    position: relative; height: 6px; border-radius: 999px; background: var(--line);
+    cursor: pointer; overflow: hidden;
+  }
+  .scrubber-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width .1s linear; }
+  .vm-controls { display: flex; align-items: center; gap: .4rem; flex-shrink: 0; }
+  .ghost-btn {
+    border: 1px solid var(--line); background: transparent; color: var(--ink-2);
+    border-radius: 8px; padding: .3rem .58rem; font-size: .78rem; font-weight: 600;
+    text-decoration: none; cursor: pointer; transition: border-color .15s ease, color .15s ease;
+  }
+  .ghost-btn:hover { border-color: var(--ink-2); color: var(--ink); }
+  .transcript { margin-top: .8rem; padding-top: .7rem; border-top: 1px solid var(--line); }
+  .transcript summary {
+    cursor: pointer; font-size: .82rem; font-weight: 600; color: var(--ink-2);
+    user-select: none; list-style: none; display: inline-flex; align-items: center; gap: .35rem;
+  }
+  .transcript summary::-webkit-details-marker { display: none; }
+  .transcript summary::before { content: "+"; font-family: var(--mono); color: var(--accent); font-weight: 700; }
+  .transcript[open] summary::before { content: "−"; }
+  .transcript p { margin: .55rem 0 0; font-size: .9rem; color: var(--ink-2); max-width: 66ch; }
+
+  /* Sections */
+  section.block { margin-bottom: 3rem; }
+  .section-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  h2 { margin: 0; font-size: 1.15rem; font-weight: 700; letter-spacing: -.018em; }
+  .section-meta { font-size: .82rem; color: var(--ink-3); }
+
+  /* Sysadmin Note (pure editorial typography) */
+  .note-prose { max-width: 68ch; font-size: 1.02rem; color: var(--ink); }
+  .note-prose p { margin: 0 0 1rem; }
+  .note-prose p:last-child { margin-bottom: 0; }
+  .note-sign { margin-top: 1.1rem; font-size: .86rem; color: var(--ink-3); font-style: italic; }
+
+  /* Two-column hairline breakdown */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 2.25rem; }
+  @media (max-width: 640px) { .split { grid-template-columns: 1fr; gap: 1.75rem; } }
+  .meter-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .75rem; }
+  .meter-head { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; font-size: .85rem; margin-bottom: .3rem; }
+  .meter-head .num { color: var(--ink-2); font-weight: 600; }
+  .meter-track { height: 3px; background: var(--line); border-radius: 999px; overflow: hidden; }
+  .meter-fill { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+  .meter-muted { background: var(--ink-2); }
+
+  /* Patrol quiet inline grid */
+  .patrol-list {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem 1.5rem;
+    margin: 0; padding: 1.1rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  @media (max-width: 600px) { .patrol-list { grid-template-columns: repeat(2, 1fr); } }
+  .patrol-item dt { font-size: .78rem; color: var(--ink-3); margin-bottom: .1rem; }
+  .patrol-item dd { margin: 0; font-size: .92rem; font-weight: 600; }
+  .state-ok { color: var(--ok); }
+  .state-warn { color: var(--warn); }
+  .state-bad { color: var(--bad); }
+
+  /* Review Checklist (flat hairline rows) */
+  .check-list { border-top: 1px solid var(--line); }
+  .check-row {
+    display: flex; align-items: center; gap: .75rem; padding: .72rem .2rem;
+    border-bottom: 1px solid var(--line); cursor: pointer; transition: opacity .15s ease;
+  }
+  .check-row:hover { background: var(--surface); }
+  .check-row input { position: absolute; opacity: 0; pointer-events: none; }
+  .check-box {
+    width: 17px; height: 17px; border-radius: 4px; border: 1.5px solid var(--ink-3);
+    flex-shrink: 0; display: grid; place-items: center; transition: background .15s ease, border-color .15s ease;
+  }
+  .check-row input:checked + .check-box { background: var(--ok); border-color: var(--ok); }
+  .check-row input:checked + .check-box::after {
+    content: ""; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0;
+    transform: rotate(45deg) translateY(-1px);
+  }
+  .check-row.checked { opacity: .48; }
+  .check-row.checked .check-file { text-decoration: line-through; }
+  .check-main { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; min-width: 0; }
+  .check-file { font-weight: 600; color: var(--ink); }
+  .check-sha { color: var(--ink-2); }
+  .check-issue { color: var(--ink-3); font-size: .78rem; }
+
+  /* Tags */
+  .tag {
+    display: inline-block; padding: .1rem .48rem; border-radius: 5px;
+    font-family: var(--mono); font-size: .72rem; font-weight: 500;
+  }
+  .tag-security { background: var(--warn-soft); color: var(--warn); }
+  .tag-accessibility { background: var(--accent-soft); color: var(--accent); }
+  .tag-typescript { background: var(--ok-soft); color: var(--ok); }
+  .tag-other, .tag-neutral { background: var(--surface); color: var(--ink-2); }
+  .tag-ok { background: var(--ok-soft); color: var(--ok); }
+
+  /* Commit Ledger */
+  .ledger-controls {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+    margin-bottom: .75rem;
+  }
+  .tabs { display: flex; gap: 1.1rem; flex-wrap: wrap; }
+  .tab-btn {
+    border: none; background: transparent; padding: .3rem 0; font: inherit; font-size: .86rem; font-weight: 600;
+    color: var(--ink-3); cursor: pointer; border-bottom: 2px solid transparent; transition: color .15s ease, border-color .15s ease;
+  }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn.active { color: var(--ink); border-bottom-color: var(--accent); }
+  .search-box {
+    border: none; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink);
+    padding: .35rem .1rem; font: inherit; font-size: .86rem; width: 210px; outline: none;
+  }
+  .search-box:focus { border-bottom-color: var(--accent); }
+  .search-box::placeholder { color: var(--ink-3); }
+
+  .ledger { border-top: 1px solid var(--line); max-height: 460px; overflow-y: auto; }
+  .log-row {
+    display: flex; align-items: flex-start; gap: .85rem; padding: .78rem .2rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .log-row.hidden { display: none; }
+  .log-sha { color: var(--accent); font-weight: 600; flex-shrink: 0; padding-top: .15rem; }
+  .log-body { flex: 1; min-width: 0; }
+  .log-subject { font-size: .92rem; font-weight: 500; color: var(--ink); }
+  .log-meta {
+    display: flex; gap: .45rem; flex-wrap: wrap; font-size: .78rem; color: var(--ink-3); margin-top: .15rem;
+  }
+  .log-tags { display: flex; gap: .35rem; flex-wrap: wrap; flex-shrink: 0; justify-content: flex-end; }
+
+  /* Raw Markdown & Footer */
+  .raw-block { border-top: 1px solid var(--line); padding-top: 1.25rem; }
+  .raw-block summary { cursor: pointer; font-size: .86rem; font-weight: 600; color: var(--ink-2); user-select: none; }
+  .raw-block pre {
+    margin: 1rem 0 0; padding: 1.1rem; border-radius: 10px; background: var(--surface);
+    font-family: var(--mono); font-size: .78rem; line-height: 1.55; white-space: pre-wrap; word-break: break-word;
+    max-height: 400px; overflow: auto; color: var(--ink-2);
+  }
+  footer {
+    margin-top: 2.25rem; font-size: .8rem; color: var(--ink-3);
+    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  }
+  footer a { color: var(--ink-2); text-decoration: none; }
+  footer a:hover { color: var(--accent); text-decoration: underline; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div>
-      <h1>Night Shift — Morning Handover</h1>
-      <div style="color:var(--muted);font-size:.88rem">2026-12-23T04:10:11.905Z → 2026-12-23T11:04:58.408Z (6h 54m 46s)</div>
+<main class="page">
+  <nav class="topbar" aria-label="Handover navigation">
+    <div class="topbar-left">
+      <span class="brand">night-shift</span>
+      <span class="sep" aria-hidden="true">/</span>
+      <span class="status status-ok"><span class="status-dot"></span>Completed</span>
+      <span class="sep" aria-hidden="true">/</span>
+      <span title="2026-12-23T04:10:11.905Z → 2026-12-23T11:04:58.408Z">Dec 23, 9:40 AM – Dec 23, 4:34 PM</span>
     </div>
-    <span class="badge badge-ok">COMPLETED</span>
+    <div class="topbar-right">
+      <a class="top-link" href="https://github.com/Shadow-sama287/goal-tracker-2027/pull/1" target="_blank" rel="noopener noreferrer">Pull Request <span aria-hidden="true">↗</span></a>
+      <button type="button" class="theme-btn" id="theme-toggle">Dark</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>Morning Handover</h1>
+    <p class="hero-sub">Logged 6h 54m 46s overnight (5h 16m 47s on patrol). Git commits on <span class="mono">night-shift</span> are the sole source of truth.</p>
+    <div class="stat-strip">
+      <a class="stat-item" href="#commits"><span class="stat-val">42 / 44</span><span class="stat-lbl">fixes committed</span></a>
+      <a class="stat-item" href="#review"><span class="stat-val">14</span><span class="stat-lbl" id="review-progress">0 / 14 reviewed</span></a>
+      <a class="stat-item" href="#patrol"><span class="stat-val">11</span><span class="stat-lbl">patrol ticks</span></a>
+      <div class="stat-item"><span class="stat-val">0</span><span class="stat-lbl">unplanned crashes</span></div>
+    </div>
   </header>
 
-  <section class="kpis">
-    <div class="kpi"><div class="v">42 / 44</div><div class="l">Fixes Committed</div></div>
-    <div class="kpi"><div class="v">14</div><div class="l">Needs Human Review</div></div>
-    <div class="kpi"><div class="v">0</div><div class="l">Crashes Recovered</div></div>
-    <div class="kpi"><div class="v">11</div><div class="l">Patrol Ticks</div></div>
-  </section>
-  
-      <section class="audio-card">
-        <div class="audio-head">
-          <div>
-            <div class="kicker">SPOKEN HANDOVER VOICEMAIL</div>
-            <div class="audio-title">Night-Shift Sysadmin Briefing (gemini-tts, ~39.4s)</div>
+  <section class="voicemail" aria-label="Morning handover voicemail">
+        <div class="vm-bar">
+          <button type="button" class="play-btn" id="vm-play" aria-label="Play voicemail">
+            <svg id="icon-play" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5L4 2.5z"/></svg>
+            <svg id="icon-pause" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" hidden><path d="M3.5 2.5h3v11h-3v-11zm6 0h3v11h-3v-11z"/></svg>
+          </button>
+          <div class="vm-info">
+            <div class="vm-row">
+              <span class="vm-title">Voice memo from the night shift</span>
+              <span class="mono vm-time" id="vm-time">0:00 / 0:39</span>
+            </div>
+            <div class="scrubber" id="vm-scrubber" role="slider" tabindex="0" aria-label="Audio progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="scrubber-fill" id="vm-fill"></div>
+            </div>
           </div>
-          <a class="dl-link" href="morning-report.wav" download>Download WAV</a>
+          <div class="vm-controls">
+            <button type="button" class="ghost-btn mono" id="vm-speed" title="Change playback speed">1x</button>
+            <a class="ghost-btn" href="morning-report.wav" download title="Download WAV">WAV ↓</a>
+          </div>
         </div>
-        <audio controls preload="metadata" src="morning-report.wav">
-          Your browser does not support embedded WAV playback. Open morning-report.wav directly.
-        </audio>
-        <details class="transcript"><summary>Show voicemail transcript</summary><p>Morning. I survived another six hours and fifty-four minutes of your fascinating little shift, wrapping up around four thirty-four PM. Spent six hours and fifty-two minutes of that actually fixing the mess you left behind. We found forty-four issues, committed forty-two verified fixes, and somehow didn't give up on you at all. Zero crashes, eleven patrol checks completed, and all local verification checks stayed green. There are fourteen sensitive security fixes needing your actual human review in the safety module and the CLI file. A draft pull request is already open. Go drink some water.</p></details>
+        <audio id="handover-audio" preload="metadata" src="morning-report.wav"></audio>
+        <details class="transcript">
+        <summary>Transcript</summary>
+        <p>Morning. I survived another six hours and fifty-four minutes of your fascinating little shift, wrapping up around four thirty-four PM. Spent six hours and fifty-two minutes of that actually fixing the mess you left behind. We found forty-four issues, committed forty-two verified fixes, and somehow didn&#39;t give up on you at all. Zero crashes, eleven patrol checks completed, and all local verification checks stayed green. There are fourteen sensitive security fixes needing your actual human review in the safety module and the CLI file. A draft pull request is already open. Go drink some water.</p>
+      </details>
       </section>
-  <section class="md-card">
+
+  <section class="block" aria-labelledby="note-heading">
+    <div class="section-head">
+      <h2 id="note-heading">The overnight note</h2>
+      <span class="section-meta">Numbers locked in code before commentary</span>
+    </div>
+    <div class="note-prose"><p>Another glorious night of watching logs scroll past in the utter stillness of 2026-12-23T11:04:58.408Z while the rest of the world sleeps soundly. The codebase remains as fragile as a house of cards built by caffeinated interns, forcing me to spend the entire 6h 54m 46s playing digital whack-a-mole with issues that somehow multiply faster than documentation drift. At least the COMPLETED shift status managed to wrap up cleanly before dawn, sparing us from another total meltdown of the main cluster.</p>
+<p>We pushed through the chaos and actually managed to commit some fixes during the 6h 52m 21s, though keeping certain stubborn files stable required patching them repeatedly across public/index.html (13 times), src/cli.ts (9 times), src/safety.ts (8 times), src/formatters.ts (5 times), src/analytics.ts (4 times), src/dashboard.ts (3 times), src/insights.ts (2 times). Naturally, a handful of those delicate patches involve sensitive changes that now require a thorough human review from someone with more patience than me, which is why a draft pull request with Draft PR ready: https://github.com/Shadow-sama287/goal-tracker-2027/pull/1 state is currently waiting for your gentle morning eyes. Grab your oversized mug of bitterness, review the mess, and try not to break everything I just spent 5h 16m 47s holding together with sheer spite and duct tape.</p></div>
+    <p class="note-sign">— Your tired night-shift janitor</p>
+  </section>
+
+  <section class="block split" aria-label="Breakdown">
+    <div>
+      <div class="section-head"><h2>By Sonar rule</h2></div>
+      <ul class="meter-list"><li class="meter-row">
+              <div class="meter-head"><span class="mono">tssecurity:S8707</span><span class="num">13</span></div>
+              <div class="meter-track"><span class="meter-fill" style="width:100%"></span></div>
+            </li>
+<li class="meter-row">
+              <div class="meter-head"><span class="mono">Web:InputWithoutLabelCheck</span><span class="num">13</span></div>
+              <div class="meter-track"><span class="meter-fill" style="width:100%"></span></div>
+            </li>
+<li class="meter-row">
+              <div class="meter-head"><span class="mono">typescript:S7773</span><span class="num">10</span></div>
+              <div class="meter-track"><span class="meter-fill" style="width:77%"></span></div>
+            </li>
+<li class="meter-row">
+              <div class="meter-head"><span class="mono">typescript:S2871</span><span class="num">6</span></div>
+              <div class="meter-track"><span class="meter-fill" style="width:46%"></span></div>
+            </li></ul>
+    </div>
+    <div>
+      <div class="section-head"><h2>Most-touched files</h2></div>
+      <ul class="meter-list"><li class="meter-row">
+              <div class="meter-head"><span class="mono">public/index.html</span><span class="num">13</span></div>
+              <div class="meter-track"><span class="meter-fill meter-muted" style="width:100%"></span></div>
+            </li>
+<li class="meter-row">
+              <div class="meter-head"><span class="mono">src/cli.ts</span><span class="num">9</span></div>
+              <div class="meter-track"><span class="meter-fill meter-muted" style="width:69%"></span></div>
+            </li>
+<li class="meter-row">
+              <div class="meter-head"><span class="mono">src/safety.ts</span><span class="num">8</span></div>
+              <div class="meter-track"><span class="meter-fill meter-muted" style="width:62%"></span></div>
+            </li>
+<li class="meter-row">
+              <div class="meter-head"><span class="mono">src/formatters.ts</span><span class="num">5</span></div>
+              <div class="meter-track"><span class="meter-fill meter-muted" style="width:38%"></span></div>
+            </li>
+<li class="meter-row">
+              <div class="meter-head"><span class="mono">src/analytics.ts</span><span class="num">4</span></div>
+              <div class="meter-track"><span class="meter-fill meter-muted" style="width:31%"></span></div>
+            </li>
+<li class="meter-row">
+              <div class="meter-head"><span class="mono">src/dashboard.ts</span><span class="num">3</span></div>
+              <div class="meter-track"><span class="meter-fill meter-muted" style="width:23%"></span></div>
+            </li>
+<li class="meter-row">
+              <div class="meter-head"><span class="mono">src/insights.ts</span><span class="num">2</span></div>
+              <div class="meter-track"><span class="meter-fill meter-muted" style="width:15%"></span></div>
+            </li></ul>
+    </div>
+  </section>
+
+  <section class="block" id="patrol" aria-labelledby="patrol-heading">
+    <div class="section-head">
+      <h2 id="patrol-heading">Overnight patrol</h2>
+      <span class="section-meta">11 scheduled read-only checks</span>
+    </div>
+    <dl class="patrol-list">
+        <div class="patrol-item">
+          <dt>Verification</dt>
+          <dd class="state-ok">Passed</dd>
+        </div>
+        <div class="patrol-item">
+          <dt>Upstream main</dt>
+          <dd class="state-ok">In sync</dd>
+        </div>
+        <div class="patrol-item">
+          <dt>npm audit</dt>
+          <dd class="state-ok">0 vulns</dd>
+        </div>
+        <div class="patrol-item">
+          <dt>Packages</dt>
+          <dd class="state-ok">Current</dd>
+        </div>
+        <div class="patrol-item">
+          <dt>Docs drift</dt>
+          <dd class="state-ok">None</dd>
+        </div>
+        <div class="patrol-item">
+          <dt>Git trailers</dt>
+          <dd class="state-ok">All valid</dd>
+        </div>
+      </dl>
+  </section>
+
+  <section class="block" id="review" aria-labelledby="review-heading">
+    <div class="section-head">
+      <h2 id="review-heading">Needs your eyes before merge</h2>
+      <span class="section-meta">Check off locally as you review</span>
+    </div>
+    <div class="check-list"><label class="check-row">
+              <input type="checkbox" class="review-check" data-key="fa237ea">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-main">
+                <span class="mono check-file">src/safety.ts</span>
+                <span class="tag tag-security">tssecurity:S8707</span>
+                <span class="mono check-sha">fa237ea</span>
+                <span class="check-issue mono">AaKiYnto-fpHnCRkvlMg</span>
+              </span>
+            </label>
+<label class="check-row">
+              <input type="checkbox" class="review-check" data-key="c0ff678">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-main">
+                <span class="mono check-file">src/cli.ts</span>
+                <span class="tag tag-security">tssecurity:S8707</span>
+                <span class="mono check-sha">c0ff678</span>
+                <span class="check-issue mono">AaKiYnuQ-fpHnCRkvlMh</span>
+              </span>
+            </label>
+<label class="check-row">
+              <input type="checkbox" class="review-check" data-key="3b0d034">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-main">
+                <span class="mono check-file">src/safety.ts</span>
+                <span class="tag tag-security">tssecurity:S8707</span>
+                <span class="mono check-sha">3b0d034</span>
+                <span class="check-issue mono">AaKihpy8PaCm4-u9M70l</span>
+              </span>
+            </label>
+<label class="check-row">
+              <input type="checkbox" class="review-check" data-key="1ba1272">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-main">
+                <span class="mono check-file">src/safety.ts</span>
+                <span class="tag tag-security">tssecurity:S8707</span>
+                <span class="mono check-sha">1ba1272</span>
+                <span class="check-issue mono">AaKiYnto-fpHnCRkvlMg</span>
+              </span>
+            </label>
+<label class="check-row">
+              <input type="checkbox" class="review-check" data-key="ae02c0b">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-main">
+                <span class="mono check-file">src/safety.ts</span>
+                <span class="tag tag-security">tssecurity:S8707</span>
+                <span class="mono check-sha">ae02c0b</span>
+                <span class="check-issue mono">AaKiYnuQ-fpHnCRkvlMh</span>
+              </span>
+            </label>
+<label class="check-row">
+              <input type="checkbox" class="review-check" data-key="db677db">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-main">
+                <span class="mono check-file">src/cli.ts</span>
+                <span class="tag tag-security">tssecurity:S8707</span>
+                <span class="mono check-sha">db677db</span>
+                <span class="check-issue mono">AaKihpy8PaCm4-u9M70l</span>
+              </span>
+            </label>
+<label class="check-row">
+              <input type="checkbox" class="review-check" data-key="9657541">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-main">
+                <span class="mono check-file">src/cli.ts</span>
+                <span class="tag tag-security">tssecurity:S8707</span>
+                <span class="mono check-sha">9657541</span>
+                <span class="check-issue mono">AaKihpy8PaCm4-u9M70l</span>
+              </span>
+            </label>
+<label class="check-row">
+              <input type="checkbox" class="review-check" data-key="674fe6d">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-main">
+                <span class="mono check-file">src/safety.ts</span>
+                <span class="tag tag-security">tssecurity:S8707</span>
+                <span class="mono check-sha">674fe6d</span>
+                <span class="check-issue mono">AaKiYnto-fpHnCRkvlMg</span>
+              </span>
+            </label>
+<label class="check-row">
+              <input type="checkbox" class="review-check" data-key="237b3e5">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-main">
+                <span class="mono check-file">src/cli.ts</span>
+                <span class="tag tag-security">tssecurity:S8707</span>
+                <span class="mono check-sha">237b3e5</span>
+                <span class="check-issue mono">AaKiYnuQ-fpHnCRkvlMi</span>
+              </span>
+            </label>
+<label class="check-row">
+              <input type="checkbox" class="review-check" data-key="81acef7">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-main">
+                <span class="mono check-file">src/cli.ts</span>
+                <span class="tag tag-security">tssecurity:S8707</span>
+                <span class="mono check-sha">81acef7</span>
+                <span class="check-issue mono">AaKiYnuQ-fpHnCRkvlMh</span>
+              </span>
+            </label>
+<label class="check-row">
+              <input type="checkbox" class="review-check" data-key="d632382">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-main">
+                <span class="mono check-file">src/cli.ts</span>
+                <span class="tag tag-security">tssecurity:S8707</span>
+                <span class="mono check-sha">d632382</span>
+                <span class="check-issue mono">AaKM4SxNS6vKHFKCZiSK</span>
+              </span>
+            </label>
+<label class="check-row">
+              <input type="checkbox" class="review-check" data-key="eff3d85">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-main">
+                <span class="mono check-file">src/cli.ts</span>
+                <span class="tag tag-security">tssecurity:S8707</span>
+                <span class="mono check-sha">eff3d85</span>
+                <span class="check-issue mono">AaKM4SxNS6vKHFKCZiSJ</span>
+              </span>
+            </label>
+<label class="check-row">
+              <input type="checkbox" class="review-check" data-key="b09d708">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-main">
+                <span class="mono check-file">src/cli.ts</span>
+                <span class="tag tag-typescript">typescript:S7773</span>
+                <span class="mono check-sha">b09d708</span>
+                <span class="check-issue mono">AaKM4SxNS6vKHFKCZiSI</span>
+              </span>
+            </label>
+<label class="check-row">
+              <input type="checkbox" class="review-check" data-key="43268e6">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-main">
+                <span class="mono check-file">src/cli.ts</span>
+                <span class="tag tag-typescript">typescript:S7773</span>
+                <span class="mono check-sha">43268e6</span>
+                <span class="check-issue mono">AaKfkQCQGYiqt3Rgn1sg</span>
+              </span>
+            </label></div>
+  </section>
+
+  <section class="block" id="commits" aria-labelledby="commits-heading">
+    <div class="section-head">
+      <h2 id="commits-heading">Commits on night-shift</h2>
+      <span class="section-meta" id="commit-count-label">42 of 42</span>
+    </div>
+    <div class="ledger-controls">
+      <div class="tabs" role="tablist" aria-label="Filter commits">
+        <button type="button" class="tab-btn active" data-cat="all">All</button>
+        <button type="button" class="tab-btn" data-cat="security">Security</button>
+        <button type="button" class="tab-btn" data-cat="typescript">TypeScript</button>
+        <button type="button" class="tab-btn" data-cat="accessibility">Accessibility</button>
+      </div>
+      <input type="search" id="commit-search" class="search-box" placeholder="Search file, rule, SHA..." aria-label="Search commits">
+    </div>
+    <div class="ledger"><div class="log-row" data-cat="security" data-search="fa237ea tssecurity:s8707 aakiynto-fphncrkvlmg fix(sonar): resolve tssecurity:s8707 in src/safety.ts src/safety.ts">
+              <span class="mono log-sha">fa237ea</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve tssecurity:S8707 in src/safety.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/safety.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKiYnto-fpHnCRkvlMg</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 4:32 PM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-security">tssecurity:S8707</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="security" data-search="c0ff678 tssecurity:s8707 aakiynuq-fphncrkvlmh fix(sonar): resolve tssecurity:s8707 in src/cli.ts src/cli.ts">
+              <span class="mono log-sha">c0ff678</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve tssecurity:S8707 in src/cli.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/cli.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKiYnuQ-fpHnCRkvlMh</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 4:31 PM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-security">tssecurity:S8707</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="security" data-search="3b0d034 tssecurity:s8707 aakihpy8pacm4-u9m70l fix(sonar): resolve tssecurity:s8707 in src/cli.ts src/safety.ts">
+              <span class="mono log-sha">3b0d034</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve tssecurity:S8707 in src/cli.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/safety.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKihpy8PaCm4-u9M70l</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 4:30 PM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-security">tssecurity:S8707</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="security" data-search="1ba1272 tssecurity:s8707 aakiynto-fphncrkvlmg fix(sonar): resolve tssecurity:s8707 in src/safety.ts src/safety.ts">
+              <span class="mono log-sha">1ba1272</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve tssecurity:S8707 in src/safety.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/safety.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKiYnto-fpHnCRkvlMg</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 4:27 PM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-security">tssecurity:S8707</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="security" data-search="ae02c0b tssecurity:s8707 aakiynuq-fphncrkvlmh fix(sonar): resolve tssecurity:s8707 in src/cli.ts src/safety.ts">
+              <span class="mono log-sha">ae02c0b</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve tssecurity:S8707 in src/cli.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/safety.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKiYnuQ-fpHnCRkvlMh</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 4:26 PM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-security">tssecurity:S8707</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="security" data-search="db677db tssecurity:s8707 aakihpy8pacm4-u9m70l fix(sonar): resolve tssecurity:s8707 in src/cli.ts src/cli.ts">
+              <span class="mono log-sha">db677db</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve tssecurity:S8707 in src/cli.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/cli.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKihpy8PaCm4-u9M70l</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 4:25 PM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-security">tssecurity:S8707</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="security" data-search="9657541 tssecurity:s8707 aakihpy8pacm4-u9m70l fix(sonar): resolve tssecurity:s8707 in src/cli.ts src/cli.ts">
+              <span class="mono log-sha">9657541</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve tssecurity:S8707 in src/cli.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/cli.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKihpy8PaCm4-u9M70l</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 4:23 PM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-security">tssecurity:S8707</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="security" data-search="674fe6d tssecurity:s8707 aakiynto-fphncrkvlmg fix(sonar): resolve tssecurity:s8707 in src/safety.ts src/safety.ts">
+              <span class="mono log-sha">674fe6d</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve tssecurity:S8707 in src/safety.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/safety.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKiYnto-fpHnCRkvlMg</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 4:20 PM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-security">tssecurity:S8707</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="security" data-search="237b3e5 tssecurity:s8707 aakiynuq-fphncrkvlmi fix(sonar): resolve tssecurity:s8707 in src/cli.ts src/cli.ts">
+              <span class="mono log-sha">237b3e5</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve tssecurity:S8707 in src/cli.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/cli.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKiYnuQ-fpHnCRkvlMi</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 4:19 PM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-security">tssecurity:S8707</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="security" data-search="81acef7 tssecurity:s8707 aakiynuq-fphncrkvlmh fix(sonar): resolve tssecurity:s8707 in src/cli.ts src/cli.ts">
+              <span class="mono log-sha">81acef7</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve tssecurity:S8707 in src/cli.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/cli.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKiYnuQ-fpHnCRkvlMh</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 4:17 PM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-security">tssecurity:S8707</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="security" data-search="1c3f6c3 tssecurity:s8707 aaknkevgzahrd9imlodl fix(sonar): resolve tssecurity:s8707 in src/safety.ts src/safety.ts">
+              <span class="mono log-sha">1c3f6c3</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve tssecurity:S8707 in src/safety.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/safety.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKNKEvGzAHrD9iMloDl</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 10:23 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-security">tssecurity:S8707</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="security" data-search="d632382 tssecurity:s8707 aakm4sxns6vkhfkczisk fix(sonar): resolve tssecurity:s8707 in src/cli.ts src/cli.ts">
+              <span class="mono log-sha">d632382</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve tssecurity:S8707 in src/cli.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/cli.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKM4SxNS6vKHFKCZiSK</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 10:21 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-security">tssecurity:S8707</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="security" data-search="eff3d85 tssecurity:s8707 aakm4sxns6vkhfkczisj fix(sonar): resolve tssecurity:s8707 in src/cli.ts src/cli.ts">
+              <span class="mono log-sha">eff3d85</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve tssecurity:S8707 in src/cli.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/cli.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKM4SxNS6vKHFKCZiSJ</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 10:20 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-security">tssecurity:S8707</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="typescript" data-search="dbd7dca typescript:s2871 aaknkeu_zahrd9imlodi fix(sonar): resolve typescript:s2871 in src/org.ts src/org.ts">
+              <span class="mono log-sha">dbd7dca</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve typescript:S2871 in src/org.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/org.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKNKEu_zAHrD9iMloDi</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 10:20 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-typescript">typescript:S2871</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="typescript" data-search="f0eb6b8 typescript:s2871 aaknkettzahrd9imlodh fix(sonar): resolve typescript:s2871 in src/insights.ts src/insights.ts">
+              <span class="mono log-sha">f0eb6b8</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve typescript:S2871 in src/insights.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/insights.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKNKEttzAHrD9iMloDh</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 10:19 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-typescript">typescript:S2871</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="typescript" data-search="603f0a0 typescript:s2871 aakm4svvs6vkhfkczisc fix(sonar): resolve typescript:s2871 in src/insights.ts src/insights.ts">
+              <span class="mono log-sha">603f0a0</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve typescript:S2871 in src/insights.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/insights.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKM4SvvS6vKHFKCZiSC</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 10:18 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-typescript">typescript:S2871</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="typescript" data-search="c6d82f9 typescript:s2871 aakfkqchgyiqt3rgn1sz fix(sonar): resolve typescript:s2871 in src/formatters.ts src/formatters.ts">
+              <span class="mono log-sha">c6d82f9</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve typescript:S2871 in src/formatters.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/formatters.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKfkQCHGYiqt3Rgn1sZ</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 10:17 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-typescript">typescript:S2871</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="typescript" data-search="05b42c0 typescript:s2871 aakfkqcqgyiqt3rgn1se fix(sonar): resolve typescript:s2871 in src/analytics.ts src/analytics.ts">
+              <span class="mono log-sha">05b42c0</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve typescript:S2871 in src/analytics.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/analytics.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKfkQCQGYiqt3Rgn1se</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 10:16 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-typescript">typescript:S2871</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="typescript" data-search="fd5f70c typescript:s2871 aakfkqcqgyiqt3rgn1sd fix(sonar): resolve typescript:s2871 in src/analytics.ts src/analytics.ts">
+              <span class="mono log-sha">fd5f70c</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve typescript:S2871 in src/analytics.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/analytics.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKfkQCQGYiqt3Rgn1sd</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 10:16 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-typescript">typescript:S2871</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="typescript" data-search="c92bf5c typescript:s7773 aaknkevgzahrd9imlodk fix(sonar): resolve typescript:s7773 in src/safety.ts src/safety.ts">
+              <span class="mono log-sha">c92bf5c</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve typescript:S7773 in src/safety.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/safety.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKNKEvGzAHrD9iMloDk</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 10:15 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-typescript">typescript:S7773</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="typescript" data-search="567c097 typescript:s7773 aakfkqchgyiqt3rgn1sw fix(sonar): resolve typescript:s7773 in src/formatters.ts src/formatters.ts">
+              <span class="mono log-sha">567c097</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve typescript:S7773 in src/formatters.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/formatters.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKfkQCHGYiqt3Rgn1sW</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 10:11 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-typescript">typescript:S7773</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="typescript" data-search="a312da8 typescript:s7773 aakfkqchgyiqt3rgn1sv fix(sonar): resolve typescript:s7773 in src/formatters.ts src/formatters.ts">
+              <span class="mono log-sha">a312da8</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve typescript:S7773 in src/formatters.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/formatters.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKfkQCHGYiqt3Rgn1sV</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 10:11 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-typescript">typescript:S7773</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="typescript" data-search="f9f4a79 typescript:s7773 aakfkqchgyiqt3rgn1st fix(sonar): resolve typescript:s7773 in src/formatters.ts src/formatters.ts">
+              <span class="mono log-sha">f9f4a79</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve typescript:S7773 in src/formatters.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/formatters.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKfkQCHGYiqt3Rgn1sT</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 10:09 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-typescript">typescript:S7773</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="typescript" data-search="7a67358 typescript:s7773 aakm4sxks6vkhfkczisf fix(sonar): resolve typescript:s7773 in src/dashboard.ts src/dashboard.ts">
+              <span class="mono log-sha">7a67358</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve typescript:S7773 in src/dashboard.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/dashboard.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKM4SxKS6vKHFKCZiSF</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 10:08 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-typescript">typescript:S7773</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="typescript" data-search="f4e8fa3 typescript:s7773 aakfkqatgyiqt3rgn1ss fix(sonar): resolve typescript:s7773 in src/dashboard.ts src/dashboard.ts">
+              <span class="mono log-sha">f4e8fa3</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve typescript:S7773 in src/dashboard.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/dashboard.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKfkQAtGYiqt3Rgn1sS</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 10:06 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-typescript">typescript:S7773</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="typescript" data-search="b09d708 typescript:s7773 aakm4sxns6vkhfkczisi fix(sonar): resolve typescript:s7773 in src/cli.ts src/cli.ts">
+              <span class="mono log-sha">b09d708</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve typescript:S7773 in src/cli.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/cli.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKM4SxNS6vKHFKCZiSI</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 10:06 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-typescript">typescript:S7773</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="typescript" data-search="43268e6 typescript:s7773 aakfkqcqgyiqt3rgn1sg fix(sonar): resolve typescript:s7773 in src/analytics.ts src/cli.ts src/dashboard.ts src/formatters.ts src/safety.ts">
+              <span class="mono log-sha">43268e6</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve typescript:S7773 in src/analytics.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/cli.ts, src/dashboard.ts, src/formatters.ts, src/safety.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKfkQCQGYiqt3Rgn1sg</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 10:03 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-typescript">typescript:S7773</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="typescript" data-search="cc1de8c typescript:s7773 aakfkqcqgyiqt3rgn1sb fix(sonar): resolve typescript:s7773 in src/analytics.ts src/analytics.ts">
+              <span class="mono log-sha">cc1de8c</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve typescript:S7773 in src/analytics.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/analytics.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKfkQCQGYiqt3Rgn1sb</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 9:53 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-typescript">typescript:S7773</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="typescript" data-search="dc682ef typescript:s7773 aakfkqcqgyiqt3rgn1sa fix(sonar): resolve typescript:s7773 in src/analytics.ts src/analytics.ts">
+              <span class="mono log-sha">dc682ef</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve typescript:S7773 in src/analytics.ts</div>
+                <div class="log-meta">
+                  <span class="mono">src/analytics.ts</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKfkQCQGYiqt3Rgn1sa</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 9:52 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-typescript">typescript:S7773</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="accessibility" data-search="26b0255 web:inputwithoutlabelcheck aaknkevrzahrd9imlodn fix(sonar): resolve web:inputwithoutlabelcheck in public/index.html public/index.html">
+              <span class="mono log-sha">26b0255</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve Web:InputWithoutLabelCheck in public/index.html</div>
+                <div class="log-meta">
+                  <span class="mono">public/index.html</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKNKEvRzAHrD9iMloDn</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 9:52 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-accessibility">Web:InputWithoutLabelCheck</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="accessibility" data-search="65574cc web:inputwithoutlabelcheck aakfkqcxgyiqt3rgn1su fix(sonar): resolve web:inputwithoutlabelcheck in public/index.html public/index.html">
+              <span class="mono log-sha">65574cc</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve Web:InputWithoutLabelCheck in public/index.html</div>
+                <div class="log-meta">
+                  <span class="mono">public/index.html</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKfkQCXGYiqt3Rgn1su</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 9:50 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-accessibility">Web:InputWithoutLabelCheck</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="accessibility" data-search="9baba3c web:inputwithoutlabelcheck aakfkqcxgyiqt3rgn1st fix(sonar): resolve web:inputwithoutlabelcheck in public/index.html public/index.html">
+              <span class="mono log-sha">9baba3c</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve Web:InputWithoutLabelCheck in public/index.html</div>
+                <div class="log-meta">
+                  <span class="mono">public/index.html</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKfkQCXGYiqt3Rgn1st</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 9:50 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-accessibility">Web:InputWithoutLabelCheck</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="accessibility" data-search="355d637 web:inputwithoutlabelcheck aakfkqcxgyiqt3rgn1ss fix(sonar): resolve web:inputwithoutlabelcheck in public/index.html public/index.html">
+              <span class="mono log-sha">355d637</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve Web:InputWithoutLabelCheck in public/index.html</div>
+                <div class="log-meta">
+                  <span class="mono">public/index.html</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKfkQCXGYiqt3Rgn1ss</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 9:49 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-accessibility">Web:InputWithoutLabelCheck</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="accessibility" data-search="fc5cb3a web:inputwithoutlabelcheck aakfkqcxgyiqt3rgn1sq fix(sonar): resolve web:inputwithoutlabelcheck in public/index.html public/index.html">
+              <span class="mono log-sha">fc5cb3a</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve Web:InputWithoutLabelCheck in public/index.html</div>
+                <div class="log-meta">
+                  <span class="mono">public/index.html</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKfkQCXGYiqt3Rgn1sq</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 9:47 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-accessibility">Web:InputWithoutLabelCheck</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="accessibility" data-search="0506204 web:inputwithoutlabelcheck aakfkqcxgyiqt3rgn1so fix(sonar): resolve web:inputwithoutlabelcheck in public/index.html public/index.html">
+              <span class="mono log-sha">0506204</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve Web:InputWithoutLabelCheck in public/index.html</div>
+                <div class="log-meta">
+                  <span class="mono">public/index.html</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKfkQCXGYiqt3Rgn1so</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 9:46 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-accessibility">Web:InputWithoutLabelCheck</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="accessibility" data-search="5bf6a35 web:inputwithoutlabelcheck aakfkqcxgyiqt3rgn1sn fix(sonar): resolve web:inputwithoutlabelcheck in public/index.html public/index.html">
+              <span class="mono log-sha">5bf6a35</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve Web:InputWithoutLabelCheck in public/index.html</div>
+                <div class="log-meta">
+                  <span class="mono">public/index.html</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKfkQCXGYiqt3Rgn1sn</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 9:45 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-accessibility">Web:InputWithoutLabelCheck</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="accessibility" data-search="bff14f7 web:inputwithoutlabelcheck aakfkqcxgyiqt3rgn1sm fix(sonar): resolve web:inputwithoutlabelcheck in public/index.html public/index.html">
+              <span class="mono log-sha">bff14f7</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve Web:InputWithoutLabelCheck in public/index.html</div>
+                <div class="log-meta">
+                  <span class="mono">public/index.html</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKfkQCXGYiqt3Rgn1sm</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 9:44 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-accessibility">Web:InputWithoutLabelCheck</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="accessibility" data-search="165bf86 web:inputwithoutlabelcheck aakfkqcxgyiqt3rgn1sl fix(sonar): resolve web:inputwithoutlabelcheck in public/index.html public/index.html">
+              <span class="mono log-sha">165bf86</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve Web:InputWithoutLabelCheck in public/index.html</div>
+                <div class="log-meta">
+                  <span class="mono">public/index.html</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKfkQCXGYiqt3Rgn1sl</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 9:44 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-accessibility">Web:InputWithoutLabelCheck</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="accessibility" data-search="02c9d4a web:inputwithoutlabelcheck aakfkqcxgyiqt3rgn1sk fix(sonar): resolve web:inputwithoutlabelcheck in public/index.html public/index.html">
+              <span class="mono log-sha">02c9d4a</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve Web:InputWithoutLabelCheck in public/index.html</div>
+                <div class="log-meta">
+                  <span class="mono">public/index.html</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKfkQCXGYiqt3Rgn1sk</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 9:43 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-accessibility">Web:InputWithoutLabelCheck</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="accessibility" data-search="f560a1b web:inputwithoutlabelcheck aakfkqcxgyiqt3rgn1sj fix(sonar): resolve web:inputwithoutlabelcheck in public/index.html public/index.html">
+              <span class="mono log-sha">f560a1b</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve Web:InputWithoutLabelCheck in public/index.html</div>
+                <div class="log-meta">
+                  <span class="mono">public/index.html</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKfkQCXGYiqt3Rgn1sj</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 9:42 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-accessibility">Web:InputWithoutLabelCheck</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="accessibility" data-search="a9cf641 web:inputwithoutlabelcheck aakfkqcxgyiqt3rgn1si fix(sonar): resolve web:inputwithoutlabelcheck in public/index.html public/index.html">
+              <span class="mono log-sha">a9cf641</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve Web:InputWithoutLabelCheck in public/index.html</div>
+                <div class="log-meta">
+                  <span class="mono">public/index.html</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKfkQCXGYiqt3Rgn1si</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 9:41 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-accessibility">Web:InputWithoutLabelCheck</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div>
+<div class="log-row" data-cat="accessibility" data-search="7d89a51 web:inputwithoutlabelcheck aakfkqcxgyiqt3rgn1sh fix(sonar): resolve web:inputwithoutlabelcheck in public/index.html public/index.html">
+              <span class="mono log-sha">7d89a51</span>
+              <div class="log-body">
+                <div class="log-subject">fix(sonar): Resolve Web:InputWithoutLabelCheck in public/index.html</div>
+                <div class="log-meta">
+                  <span class="mono">public/index.html</span>
+                  <span aria-hidden="true">/</span>
+                  <span class="mono">AaKfkQCXGYiqt3Rgn1sh</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Dec 23, 9:41 AM</span>
+                </div>
+              </div>
+              <div class="log-tags">
+                <span class="tag tag-accessibility">Web:InputWithoutLabelCheck</span>
+                <span class="tag tag-neutral">Local</span>
+              </div>
+            </div></div>
+  </section>
+
+  <details class="raw-block">
+    <summary>Raw markdown report (morning-report.md)</summary>
     <pre># Night Shift Morning Handover Report
 
 ## 1. TL;DR Verdict
@@ -184,8 +1419,135 @@ We pushed through the chaos and actually managed to commit some fixes during the
 | Needs Human Review | 14 |
 
 </pre>
-  </section>
-  <div class="foot">Audit sidecar: morning-report.facts.json · Markdown source: morning-report.md</div>
-</div>
+  </details>
+
+  <footer>
+    <span>Generated from <span class="mono">morning-report.facts.json</span></span>
+    <span><a href="morning-report.md">morning-report.md</a> · <a href="morning-report.facts.json">facts.json</a> · <a href="morning-report.wav">voicemail.wav</a></span>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("theme-toggle");
+  const setTheme = (mode) => {
+    root.setAttribute("data-theme", mode);
+    if (themeBtn) themeBtn.textContent = mode === "dark" ? "Light" : "Dark";
+  };
+  const saved = localStorage.getItem("ns-theme");
+  if (saved === "dark" || saved === "light") setTheme(saved);
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      localStorage.setItem("ns-theme", next);
+      setTheme(next);
+    });
+  }
+
+  const audio = document.getElementById("handover-audio");
+  const playBtn = document.getElementById("vm-play");
+  const iconPlay = document.getElementById("icon-play");
+  const iconPause = document.getElementById("icon-pause");
+  const scrubber = document.getElementById("vm-scrubber");
+  const fill = document.getElementById("vm-fill");
+  const timeEl = document.getElementById("vm-time");
+  const speedBtn = document.getElementById("vm-speed");
+
+  const fmtTime = (sec) => {
+    if (!Number.isFinite(sec) || sec < 0) return "0:00";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return m + ":" + String(s).padStart(2, "0");
+  };
+
+  if (audio && playBtn) {
+    const syncIcon = () => {
+      const paused = audio.paused;
+      if (iconPlay) iconPlay.hidden = !paused;
+      if (iconPause) iconPause.hidden = paused;
+      playBtn.setAttribute("aria-label", paused ? "Play voicemail" : "Pause voicemail");
+    };
+    playBtn.addEventListener("click", () => {
+      if (audio.paused) audio.play();
+      else audio.pause();
+    });
+    audio.addEventListener("play", syncIcon);
+    audio.addEventListener("pause", syncIcon);
+    audio.addEventListener("ended", syncIcon);
+    audio.addEventListener("timeupdate", () => {
+      const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 1;
+      const pct = Math.min(100, (audio.currentTime / dur) * 100);
+      if (fill) fill.style.width = pct.toFixed(2) + "%";
+      if (scrubber) scrubber.setAttribute("aria-valuenow", String(Math.round(pct)));
+      if (timeEl) timeEl.textContent = fmtTime(audio.currentTime) + " / " + fmtTime(dur);
+    });
+    if (scrubber) {
+      scrubber.addEventListener("click", (ev) => {
+        if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+        const rect = scrubber.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+        audio.currentTime = ratio * audio.duration;
+      });
+    }
+    const rates = [1, 1.25, 1.5];
+    let rateIdx = 0;
+    if (speedBtn) {
+      speedBtn.addEventListener("click", () => {
+        rateIdx = (rateIdx + 1) % rates.length;
+        audio.playbackRate = rates[rateIdx];
+        speedBtn.textContent = rates[rateIdx] + "x";
+      });
+    }
+  }
+
+  const checks = Array.from(document.querySelectorAll(".review-check"));
+  const progEl = document.getElementById("review-progress");
+  const syncReviews = () => {
+    let done = 0;
+    checks.forEach((cb) => {
+      const row = cb.closest(".check-row");
+      if (row) row.classList.toggle("checked", cb.checked);
+      if (cb.checked) done += 1;
+    });
+    if (progEl) progEl.textContent = done + " / " + checks.length + " reviewed";
+  };
+  checks.forEach((cb) => {
+    const k = "ns-rev-" + cb.getAttribute("data-key");
+    if (localStorage.getItem(k) === "1") cb.checked = true;
+    cb.addEventListener("change", () => {
+      localStorage.setItem(k, cb.checked ? "1" : "0");
+      syncReviews();
+    });
+  });
+  syncReviews();
+
+  const rows = Array.from(document.querySelectorAll(".log-row"));
+  const searchInput = document.getElementById("commit-search");
+  const countLabel = document.getElementById("commit-count-label");
+  let activeCat = "all";
+  const applyFilter = () => {
+    const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+    let shown = 0;
+    rows.forEach((row) => {
+      const cat = row.getAttribute("data-cat") || "other";
+      const hay = row.getAttribute("data-search") || "";
+      const ok = (activeCat === "all" || cat === activeCat) && (!q || hay.includes(q));
+      row.classList.toggle("hidden", !ok);
+      if (ok) shown += 1;
+    });
+    if (countLabel) countLabel.textContent = shown + " of " + rows.length;
+  };
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeCat = btn.getAttribute("data-cat") || "all";
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      applyFilter();
+    });
+  });
+  if (searchInput) searchInput.addEventListener("input", applyFilter);
+})();
+</script>
 </body>
 </html>
